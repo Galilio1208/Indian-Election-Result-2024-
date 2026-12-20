@@ -1,144 +1,40 @@
-🗳️ India General Elections 2024 – SQL Data Analysis Project
-📊 Project Overview
+# India's 2024 general election in SQL
 
-This project performs a comprehensive SQL-based analysis of the India General Elections 2024 dataset.
+**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio) · [MRI capacity planning](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/hospital-capacity-review) · [Grid peak response](https://github.com/Galilio1208/ecommerce-dashboard/tree/main/portfolio/grid-peak-planning)
 
-The objective is to analyze seat distribution, party performance, alliance dominance (NDA vs I.N.D.I.A vs OTHER), candidate-level vote breakdown, and state-wise electoral trends using advanced SQL queries.
+[SQL Server queries](Indian_election_result.sql) · [Query document](SQL%20Queries.docx)
 
-The project demonstrates strong skills in relational database querying, joins, aggregations, window functions, CTEs, and business-focused data analysis.
+## Can the seat totals and state labels be trusted?
 
-🎯 Business Objectives
+The results contain **543 constituencies** and the party totals sum to **543 seats**. That national reconciliation passes even though **418 of 543 state labels** in the statewise file differ from the state lookup for the same ID. Use the lookup for state reporting and investigate the discrepancies before publication.
 
-Determine total seats available and won
+For example, Mumbai North West has a margin of 48 votes. Its state ID, S13, maps to Maharashtra. The raw statewise text says Himachal Pradesh. Surat has a zero margin because the seat was uncontested. Exclude uncontested seats when ranking close races.
 
-Analyze state-wise seat distribution
+## Reproduce the checks
 
-Compare performance of political alliances (NDA, I.N.D.I.A, OTHER)
+Import the five CSVs into a scratch SQL Server database with table names matching the filenames. Convert spaces and punctuation in column names to the identifiers in the [query file](Indian_election_result.sql). Keep state and constituency identifiers as text. The original script adds an alliance field and updates records, so run that section once on a working copy.
 
-Identify winning and runner-up candidates
+```sql
+SELECT COUNT(*) AS result_rows,
+       COUNT(DISTINCT Parliament_Constituency) AS distinct_seats
+FROM constituencywise_results;
 
-Analyze EVM vs Postal vote distribution
+SELECT SUM(Won) AS seats_won FROM partywise_results;
 
-Evaluate constituency-level and state-level electoral insights
+SELECT COUNT(*) AS state_label_mismatches
+FROM statewise_results AS r
+LEFT JOIN states AS s ON r.State_ID = s.State_ID
+WHERE s.State_ID IS NULL OR r.State IS NULL OR r.State <> s.State;
+```
 
-🗂 Database Schema
+## Follow the joins
 
-The dataset consists of the following relational tables:
+| Table | What one row represents |
+| --- | --- |
+| [States](states.csv) | State or union territory keyed by State ID |
+| [Statewise results](statewise_results.csv) | Constituency, state ID, status and margin |
+| [Constituency results](constituencywise_results.csv) | Winning result with constituency and party IDs |
+| [Candidate details](constituencywise_details.csv) | Ballot option, including vote totals by method |
+| [Party results](partywise_results.csv) | Seats won by party |
 
-states – State-level metadata
-
-statewise_results – State and constituency mapping
-
-constituencywise_results – Winning results by constituency
-
-constituencywise_details – Candidate-level vote details
-
-partywise_results – Party-level performance summary
-
-The schema follows a normalized relational structure with proper foreign key relationships.
-
-🛠 SQL Concepts Used
-
-SELECT statements
-
-INNER JOIN operations
-
-GROUP BY & ORDER BY
-
-Aggregate Functions (COUNT, SUM)
-
-CASE Statements
-
-Window Functions (ROW_NUMBER)
-
-Common Table Expressions (CTE)
-
-Subqueries
-
-Conditional Aggregation
-
-Table Alteration & Updates
-
-📈 Key Analysis Performed
-1️⃣ Total Seats Analysis
-
-Calculated total number of parliamentary constituencies.
-
-Computed state-wise seat distribution.
-
-2️⃣ Alliance Performance Analysis
-
-Categorized parties into:
-
-NDA
-
-I.N.D.I.A
-
-OTHER
-
-Compared total seats won by each alliance.
-
-State-wise alliance dominance breakdown.
-
-3️⃣ Party Performance
-
-Identified seats won by each party.
-
-Ranked parties based on electoral success.
-
-4️⃣ Candidate-Level Insights
-
-Winning candidate details with vote margin.
-
-Runner-up analysis using CTE & ROW_NUMBER.
-
-Top candidates by EVM votes (Top 10).
-
-Vote margin evaluation per constituency.
-
-5️⃣ Vote Distribution Analysis
-
-EVM vs Postal vote comparison.
-
-Total votes by state.
-
-Candidate-level vote composition.
-
-6️⃣ State-Specific Deep Dive (Example: Maharashtra)
-
-Total Seats
-
-Total Candidates
-
-Total Parties
-
-Total Votes (EVM + Postal)
-
-Breakdown of EVM vs Postal votes
-
-🔎 Key Insights
-
-Alliance-based seat aggregation provides clear dominance trends.
-
-Window functions enable efficient identification of winners and runner-ups.
-
-Vote composition analysis highlights the impact of EVM vs Postal voting.
-
-State-level segmentation reveals political concentration patterns.
-
-Structured joins allow multi-level electoral performance analysis.
-
-
-💡 What This Project Demonstrates
-
-✔ Advanced SQL Query Writing
-✔ Data Aggregation & Grouping
-✔ Relational Database Understanding
-✔ CTE & Window Function Usage
-✔ Political Data Analysis
-✔ Business-Oriented Data Interpretation
-
-👨‍💻 Author
-
-Saurabh Malik
-Data Analyst | SQL | Python | Power BI
+Join candidate details through constituency ID. Aggregate votes before joining to a seat-level summary to keep seats from multiplying. The analysis uses common table expressions and window functions to rank candidates, separates electronic and postal votes, and applies the alliance assignments recorded in the script.
