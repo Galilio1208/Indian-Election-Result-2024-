@@ -24,5 +24,6 @@ jobs:
           MPLBACKEND: Agg
         run: |
           python audit.py
+          python dashboard.py
           python -m unittest -v
-          git diff --exit-code -- "*.csv"
+          git diff --exit-code -- "*.csv" dashboard.html

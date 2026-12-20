@@ -1,5 +1,7 @@
 # India's 2024 general election in SQL
 
+[![Verify analysis](https://github.com/Galilio1208/Indian-Election-Result-2024-/actions/workflows/analysis.yml/badge.svg?branch=main)](https://github.com/Galilio1208/Indian-Election-Result-2024-/actions/workflows/analysis.yml) · [Portfolio](https://galilio1208.github.io/Galilio1208/) · [Business requirements and acceptance tests](BUSINESS_CASE.md) · [Live dashboard](https://galilio1208.github.io/Galilio1208/dashboards/election.html)
+
 **Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208)
 
 **All 543 seats reconcile by party. Yet 418 constituency records carry a state label that conflicts with their state ID.** Grouping by the raw label would give Himachal Pradesh 416 seats. The lookup assigns it four. A national seat count alone would miss the error.
@@ -22,10 +24,11 @@ In two constituencies the candidate with the most electronic voting machine (EVM
 
 ## Reproduce the audit
 
-Use Python 3.10 or newer with SQLite 3.25 or newer. Both commands run offline from the repository root using the Python standard library.
+Use Python 3.10 or newer with SQLite 3.25 or newer. All commands run offline from the repository root using the Python standard library.
 
 ```bash
 python audit.py
+python dashboard.py
 python -m unittest -v
 ```
 
@@ -59,3 +62,5 @@ Winner checks allow spacing differences and the uncontested marker. The party co
 The five CSVs are the original repository snapshot. The upstream extraction date and procedure are undocumented. These checks establish internal consistency. Confirm the source and geography against the [Election Commission of India](https://results.eci.gov.in/PcResultGenJune2024/index.htm) before external publication. Recorded votes alone cannot establish turnout.
 
 The [original query document](SQL%20Queries.docx) and [SQL Server version](https://github.com/Galilio1208/Indian-Election-Result-2024-/blob/0e3414b1b001232ffc0d3834e8cb97e67420fa3f/Indian_election_result.sql) provide historical context. The [state and party breakdown](reports/state_parties.csv) retains the original script's alliance assumptions as `original_group`. These labels are analytical choices, carry no official status and do not determine the rankings or seat counts.
+
+The [dashboard generator](dashboard.py) embeds the checked reports in a [self-contained HTML file](dashboard.html). Download it to explore the results offline.
