@@ -1,369 +1,128 @@
-                             --- INDIAN ELECTIONS RESULT ---
+-- SQLite analysis after schema.sql and the five CSV imports. All derived
+-- objects live in the temporary schema of a fresh run.
 
---- Total Seats
-	SELECT 
-	DISTINCT COUNT (Parliament_Constituency) AS Total_Seats
-	FROM constituencywise_results
+-- One seat per state code and local number. Validate the reconstructed ID
+-- against the independently supplied parliament label before exporting.
+CREATE TEMP VIEW geography AS
+SELECT s.state_id, s.state, r.constituency, r.raw_state,
+       r.state_id || r.number AS seat_id, r.number, r.parliament,
+       r.leader, r.trailing, r.margin, r.status
+FROM statewise_results r JOIN states s USING (state_id);
 
----What is the total number of seats available for elections in each state---
+-- Keep the original project's historical alliance assumptions isolated
+-- from the input tables. They do not determine any result or vote rank.
+CREATE TEMP VIEW party_check AS
+SELECT p.party_id, p.party,
+       CASE
+           WHEN p.party_id IN ('369','1745','805','3529','160','2070','83',
+                              '664','860','804','3165','1142','1458','1658') THEN 'NDA'
+           WHEN p.party_id IN ('742','1','140','3482','547','545','544','582',
+                              '772','834','852','911','1046','3620','1420',
+                              '2484','1534','1680','3369','1847') THEN 'I.N.D.I.A'
+           ELSE 'Other'
+       END AS original_group,
+       p.won AS reported, COUNT(w.seat_id) AS counted
+FROM partywise_results p
+LEFT JOIN constituencywise_results w USING (party_id)
+GROUP BY p.party_id, p.party, p.won;
 
+-- All recorded votes enter the denominator, including None of the Above.
+CREATE TEMP TABLE ballots AS
+SELECT seat_id, COUNT(*) AS options, SUM(candidate <> 'NOTA') AS entries,
+       SUM(candidate = 'NOTA') AS nota_rows,
+       SUM(CASE WHEN candidate = 'NOTA' THEN votes ELSE 0 END) AS nota,
+       SUM(evm) AS evm, SUM(postal) AS postal, SUM(votes) AS votes
+FROM constituencywise_details GROUP BY seat_id;
 
-SELECT 
-    s.State AS State_Name,
-    COUNT(cr.Constituency_ID) AS Total_Seats_Available
-FROM 
-    constituencywise_results cr
-JOIN 
-    statewise_results sr ON cr.Parliament_Constituency = sr.Parliament_Constituency
-JOIN 
-    states s ON sr.State_ID = s.State_ID
-GROUP BY 
-    s.State
-ORDER BY 
-    s.State;
+-- Rank candidates within ID. Keep ties visible for review. Serial order
+-- resolves display order only, never a tie for first or second place.
+CREATE TEMP TABLE ranked AS
+SELECT d.*,
+       RANK() OVER (PARTITION BY seat_id ORDER BY votes DESC) AS place,
+       RANK() OVER (PARTITION BY seat_id ORDER BY evm DESC) AS evm_place
+FROM constituencywise_details d
+WHERE candidate <> 'NOTA';
+CREATE INDEX ranked_seat ON ranked(seat_id, place);
 
+-- Do not join raw ballot rows to the seat count. The checks in audit.py
+-- reject any tie or missing row that could change this table's grain.
+CREATE TEMP TABLE seats AS
+SELECT g.state_id, g.state, g.constituency, g.seat_id, g.status,
+       g.raw_state, g.leader, g.trailing, w.winner AS reported_winner,
+       f.candidate AS winner, f.party AS winner_party, p.party_id, p.party,
+       p.original_group, f.votes AS winning_votes, t.candidate AS runner_up,
+       t.votes AS runner_votes, f.votes - t.votes AS margin,
+       f.evm - t.evm AS evm_gap, f.postal - t.postal AS postal_gap,
+       e.candidate AS evm_leader,
+       b.entries, b.evm, b.postal, b.nota, b.votes
+FROM geography g
+JOIN constituencywise_results w USING (seat_id)
+JOIN party_check p USING (party_id)
+JOIN ballots b USING (seat_id)
+JOIN ranked f ON f.seat_id = g.seat_id AND f.place = 1
+LEFT JOIN ranked t ON t.seat_id = g.seat_id AND t.place = 2
+LEFT JOIN ranked e ON e.seat_id = g.seat_id AND e.evm_place = 1
+                    AND g.status = 'Result Declared';
 
----Total Seats Won by NDA Allianz---
+-- Contested races only. Each signed gap is winner minus runner-up.
+CREATE TEMP VIEW contests AS
+SELECT RANK() OVER (ORDER BY margin) AS closeness_rank,
+       seat_id, state, constituency, winner, runner_up, winning_votes,
+       runner_votes, evm_gap, postal_gap, margin, evm_leader, nota, votes
+FROM seats WHERE status = 'Result Declared';
 
-SELECT 
-    SUM(CASE 
-            WHEN party IN (
-                'Bharatiya Janata Party - BJP', 
-                'Telugu Desam - TDP', 
-				'Janata Dal  (United) - JD(U)',
-                'Shiv Sena - SHS', 
-                'AJSU Party - AJSUP', 
-                'Apna Dal (Soneylal) - ADAL', 
-                'Asom Gana Parishad - AGP',
-                'Hindustani Awam Morcha (Secular) - HAMS', 
-                'Janasena Party - JnP', 
-				'Janata Dal  (Secular) - JD(S)',
-                'Lok Janshakti Party(Ram Vilas) - LJPRV', 
-                'Nationalist Congress Party - NCP',
-                'Rashtriya Lok Dal - RLD', 
-                'Sikkim Krantikari Morcha - SKM'
-            ) THEN [Won]
-            ELSE 0 
-        END) AS NDA_Total_Seats_Won
-FROM 
-    partywise_results
+-- State-level participation is measured in candidacies, not unique names.
+-- Winning party IDs include the Independent category.
+CREATE TEMP VIEW state_summary AS
+SELECT state_id, state, COUNT(*) AS seats, COUNT(margin) AS contested,
+       SUM(raw_state <> state) AS label_conflicts,
+       SUM(entries) AS candidacies, COUNT(DISTINCT party_id) AS winning_groups,
+       SUM(evm) AS evm, SUM(postal) AS postal, SUM(nota) AS nota,
+       SUM(votes) AS recorded_votes
+FROM seats GROUP BY state_id, state;
 
+CREATE TEMP VIEW state_parties AS
+SELECT state_id, state, party_id, party, original_group, COUNT(*) AS seats
+FROM seats GROUP BY state_id, state, party_id, party, original_group;
 
----Seats Won by NDA Allianz Parties---
+-- Recalculate all margins and cross-check the imported files. Each row
+-- represents a blocking issue. Label exceptions are handled separately.
+CREATE TEMP VIEW failures AS
+SELECT 'constituency key or name' AS issue, g.seat_id AS record
+FROM geography g LEFT JOIN constituencywise_results w USING (seat_id)
+WHERE w.seat_id IS NULL OR w.parliament <> g.parliament
+   OR w.parliament <> w.name || '(' || g.number || ')'
+   OR w.name <> REPLACE(UPPER(g.constituency), ' ', '')
+UNION ALL
+SELECT 'missing geography or ballot', w.seat_id
+FROM constituencywise_results w
+LEFT JOIN geography g USING (seat_id) LEFT JOIN ballots b USING (seat_id)
+WHERE g.seat_id IS NULL OR b.seat_id IS NULL
+UNION ALL
+SELECT 'unresolved candidate tie', seat_id FROM ranked
+GROUP BY seat_id HAVING SUM(place = 1) > 1 OR SUM(place = 2) > 1 OR SUM(evm_place = 1) > 1
+UNION ALL
+SELECT 'contest status or NOTA coverage', seat_id
+FROM geography JOIN ballots USING (seat_id)
+WHERE (status = 'Uncontested' AND
+       (entries <> 1 OR votes <> 0 OR nota_rows <> 0 OR trailing <> '' OR margin <> 0))
+   OR (status = 'Result Declared' AND
+       (entries < 2 OR votes = 0 OR nota_rows <> 1 OR trailing = '' OR margin <= 0))
+UNION ALL
+SELECT 'vote percentage', d.seat_id
+FROM constituencywise_details d JOIN ballots b USING (seat_id)
+WHERE ABS(d.vote_pct - COALESCE(d.votes * 100.0 / NULLIF(b.votes, 0), 0)) > 0.005001
+UNION ALL
+SELECT 'winner total or margin', s.seat_id
+FROM seats s JOIN constituencywise_results w USING (seat_id)
+JOIN geography g USING (seat_id)
+WHERE s.winning_votes <> w.winner_votes OR COALESCE(s.margin, 0) <> w.margin
+   OR g.margin <> w.margin
+UNION ALL
+SELECT 'party total', party_id FROM party_check WHERE reported <> counted;
 
-
-SELECT 
-    party as Party_Name,
-    won as Seats_Won
-FROM 
-    partywise_results
-WHERE 
-    party IN (
-        'Bharatiya Janata Party - BJP', 
-        'Telugu Desam - TDP', 
-		'Janata Dal  (United) - JD(U)',
-        'Shiv Sena - SHS', 
-        'AJSU Party - AJSUP', 
-        'Apna Dal (Soneylal) - ADAL', 
-        'Asom Gana Parishad - AGP',
-        'Hindustani Awam Morcha (Secular) - HAMS', 
-        'Janasena Party - JnP', 
-		'Janata Dal  (Secular) - JD(S)',
-        'Lok Janshakti Party(Ram Vilas) - LJPRV', 
-        'Nationalist Congress Party - NCP',
-        'Rashtriya Lok Dal - RLD', 
-        'Sikkim Krantikari Morcha - SKM'
-    )
-ORDER BY Seats_Won DESC
-
----Total Seats Won by I.N.D.I.A. Allianz---
-
-
-SELECT 
-    SUM(CASE 
-            WHEN party IN (
-                'Indian National Congress - INC',
-                'Aam Aadmi Party - AAAP',
-                'All India Trinamool Congress - AITC',
-                'Bharat Adivasi Party - BHRTADVSIP',
-                'Communist Party of India  (Marxist) - CPI(M)',
-                'Communist Party of India  (Marxist-Leninist)  (Liberation) - CPI(ML)(L)',
-                'Communist Party of India - CPI',
-                'Dravida Munnetra Kazhagam - DMK',
-                'Indian Union Muslim League - IUML',
-                'Nat`Jammu & Kashmir National Conference - JKN',
-                'Jharkhand Mukti Morcha - JMM',
-                'Jammu & Kashmir National Conference - JKN',
-                'Kerala Congress - KEC',
-                'Marumalarchi Dravida Munnetra Kazhagam - MDMK',
-                'Nationalist Congress Party Sharadchandra Pawar - NCPSP',
-                'Rashtriya Janata Dal - RJD',
-                'Rashtriya Loktantrik Party - RLTP',
-                'Revolutionary Socialist Party - RSP',
-                'Samajwadi Party - SP',
-                'Shiv Sena (Uddhav Balasaheb Thackrey) - SHSUBT',
-                'Viduthalai Chiruthaigal Katchi - VCK'
-            ) THEN [Won]
-            ELSE 0 
-        END) AS INDIA_Total_Seats_Won
-FROM 
-    partywise_results
-
----Seats Won by I.N.D.I.A. Allianz Parties---
-
-
-SELECT 
-    party as Party_Name,
-    won as Seats_Won
-FROM 
-    partywise_results
-WHERE 
-    party IN (
-        'Indian National Congress - INC',
-                'Aam Aadmi Party - AAAP',
-                'All India Trinamool Congress - AITC',
-                'Bharat Adivasi Party - BHRTADVSIP',
-                'Communist Party of India  (Marxist) - CPI(M)',
-                'Communist Party of India  (Marxist-Leninist)  (Liberation) - CPI(ML)(L)',
-                'Communist Party of India - CPI',
-                'Dravida Munnetra Kazhagam - DMK',
-                'Indian Union Muslim League - IUML',
-                'Nat`Jammu & Kashmir National Conference - JKN',
-                'Jharkhand Mukti Morcha - JMM',
-                'Jammu & Kashmir National Conference - JKN',
-                'Kerala Congress - KEC',
-                'Marumalarchi Dravida Munnetra Kazhagam - MDMK',
-                'Nationalist Congress Party Sharadchandra Pawar - NCPSP',
-                'Rashtriya Janata Dal - RJD',
-                'Rashtriya Loktantrik Party - RLTP',
-                'Revolutionary Socialist Party - RSP',
-                'Samajwadi Party - SP',
-                'Shiv Sena (Uddhav Balasaheb Thackrey) - SHSUBT',
-                'Viduthalai Chiruthaigal Katchi - VCK'
-    )
-ORDER BY Seats_Won DESC
-
----Add new column field in table partywise_results to get the Party Allianz as NDA, I.N.D.I.A and OTHER---
-
-
-ALTER TABLE partywise_results
-ADD party_alliance VARCHAR(50);
-I.N.D.I.A Allianz
-UPDATE partywise_results
-SET party_alliance = 'I.N.D.I.A'
-WHERE party IN (
-    'Indian National Congress - INC',
-    'Aam Aadmi Party - AAAP',
-    'All India Trinamool Congress - AITC',
-    'Bharat Adivasi Party - BHRTADVSIP',
-    'Communist Party of India  (Marxist) - CPI(M)',
-    'Communist Party of India  (Marxist-Leninist)  (Liberation) - CPI(ML)(L)',
-    'Communist Party of India - CPI',
-    'Dravida Munnetra Kazhagam - DMK',	
-    'Indian Union Muslim League - IUML',
-    'Jammu & Kashmir National Conference - JKN',
-    'Jharkhand Mukti Morcha - JMM',
-    'Kerala Congress - KEC',
-    'Marumalarchi Dravida Munnetra Kazhagam - MDMK',
-    'Nationalist Congress Party Sharadchandra Pawar - NCPSP',
-    'Rashtriya Janata Dal - RJD',
-    'Rashtriya Loktantrik Party - RLTP',
-    'Revolutionary Socialist Party - RSP',
-    'Samajwadi Party - SP',
-    'Shiv Sena (Uddhav Balasaheb Thackrey) - SHSUBT',
-    'Viduthalai Chiruthaigal Katchi - VCK'
-);
-
----NDA Alliance--
-
-
-UPDATE partywise_results
-SET party_alliance = 'NDA'
-WHERE party IN (
-    'Bharatiya Janata Party - BJP',
-    'Telugu Desam - TDP',
-    'Janata Dal  (United) - JD(U)',
-    'Shiv Sena - SHS',
-    'AJSU Party - AJSUP',
-    'Apna Dal (Soneylal) - ADAL',
-    'Asom Gana Parishad - AGP',
-    'Hindustani Awam Morcha (Secular) - HAMS',
-    'Janasena Party - JnP',
-    'Janata Dal  (Secular) - JD(S)',
-    'Lok Janshakti Party(Ram Vilas) - LJPRV',
-    'Nationalist Congress Party - NCP',
-    'Rashtriya Lok Dal - RLD',
-    'Sikkim Krantikari Morcha - SKM'
-);
----OTHER---
-
-
-UPDATE partywise_results
-SET party_alliance = 'OTHER'
-WHERE party_alliance IS NULL;
-
----Which party alliance (NDA, I.N.D.I.A, or OTHER) won the most seats across all states?---
-
-
-SELECT 
-    p.party_alliance,
-    COUNT(cr.Constituency_ID) AS Seats_Won
-FROM 
-    constituencywise_results cr
-JOIN 
-    partywise_results p ON cr.Party_ID = p.Party_ID
-WHERE 
-    p.party_alliance IN ('NDA', 'I.N.D.I.A', 'OTHER')
-GROUP BY 
-    p.party_alliance
-ORDER BY 
-    Seats_Won DESC;
-
---Winning candidate's name, their party name, total votes, and the margin of victory for a specific state and constituency?
-SELECT cr.Winning_Candidate, p.Party, p.party_alliance, cr.Total_Votes, cr.Margin, cr.Constituency_Name, s.State
-FROM constituencywise_results cr
-JOIN partywise_results p ON cr.Party_ID = p.Party_ID
-JOIN statewise_results sr ON cr.Parliament_Constituency = sr.Parliament_Constituency
-JOIN states s ON sr.State_ID = s.State_ID
-WHERE s.State = 'Uttar Pradesh' AND cr.Constituency_Name = 'AMETHI';
-
-
----What is the distribution of EVM votes versus postal votes for candidates in a specific constituency?---
-
-
-SELECT 
-    cd.Candidate,
-    cd.Party,
-    cd.EVM_Votes,
-    cd.Postal_Votes,
-    cd.Total_Votes,
-    cr.Constituency_Name
-FROM 
-    constituencywise_details cd
-JOIN 
-    constituencywise_results cr ON cd.Constituency_ID = cr.Constituency_ID
-WHERE 
-    cr.Constituency_Name = 'MATHURA'
-ORDER BY cd.Total_Votes DESC;
-
-
----Which parties won the most seats in s State, and how many seats did each party win?---
-
-
-SELECT 
-    p.Party,
-    COUNT(cr.Constituency_ID) AS Seats_Won
-FROM 
-    constituencywise_results cr
-JOIN 
-    partywise_results p ON cr.Party_ID = p.Party_ID
-JOIN 
-    statewise_results sr ON cr.Parliament_Constituency = sr.Parliament_Constituency
-JOIN states s ON sr.State_ID = s.State_ID
-WHERE 
-    s.state = 'Andhra Pradesh'
-GROUP BY 
-    p.Party
-ORDER BY 
-    Seats_Won DESC;
-
-
----What is the total number of seats won by each party alliance (NDA, I.N.D.I.A, and OTHER) in each state for the India Elections 2024---
-SELECT 
-    s.State AS State_Name,
-    SUM(CASE WHEN p.party_alliance = 'NDA' THEN 1 ELSE 0 END) AS NDA_Seats_Won,
-    SUM(CASE WHEN p.party_alliance = 'I.N.D.I.A' THEN 1 ELSE 0 END) AS INDIA_Seats_Won,
-	SUM(CASE WHEN p.party_alliance = 'OTHER' THEN 1 ELSE 0 END) AS OTHER_Seats_Won
-FROM 
-    constituencywise_results cr
-JOIN 
-    partywise_results p ON cr.Party_ID = p.Party_ID
-JOIN 
-    statewise_results sr ON cr.Parliament_Constituency = sr.Parliament_Constituency
-JOIN 
-    states s ON sr.State_ID = s.State_ID
-WHERE 
-    p.party_alliance IN ('NDA', 'I.N.D.I.A',  'OTHER')  -- Filter for NDA and INDIA alliances
-GROUP BY 
-    s.State
-ORDER BY 
-    s.State;
-
-
----Which candidate received the highest number of EVM votes in each constituency (Top 10)?---
-SELECT TOP 10
-    cr.Constituency_Name,
-    cd.Constituency_ID,
-
-    cd.Candidate,
-    cd.EVM_Votes
-FROM 
-    constituencywise_details cd
-JOIN 
-    constituencywise_results cr ON cd.Constituency_ID = cr.Constituency_ID
-WHERE 
-    cd.EVM_Votes = (
-        SELECT MAX(cd1.EVM_Votes)
-        FROM constituencywise_details cd1
-        WHERE cd1.Constituency_ID = cd.Constituency_ID
-    )
-ORDER BY 
-    cd.EVM_Votes DESC;
-
-
----Which candidate won and which candidate was the runner-up in each constituency of State for the 2024 elections?---
-WITH RankedCandidates AS (
-    SELECT 
-        cd.Constituency_ID,
-        cd.Candidate,
-        cd.Party,
-        cd.EVM_Votes,
-        cd.Postal_Votes,
-        cd.EVM_Votes + cd.Postal_Votes AS Total_Votes,
-        ROW_NUMBER() OVER (PARTITION BY cd.Constituency_ID ORDER BY cd.EVM_Votes + cd.Postal_Votes DESC) AS VoteRank
-    FROM 
-        constituencywise_details cd
-    JOIN 
-        constituencywise_results cr ON cd.Constituency_ID = cr.Constituency_ID
-    JOIN 
-        statewise_results sr ON cr.Parliament_Constituency = sr.Parliament_Constituency
-    JOIN 
-        states s ON sr.State_ID = s.State_ID
-    WHERE 
-        s.State = 'Maharashtra'
-)
-
-SELECT 
-    cr.Constituency_Name,
-    MAX(CASE WHEN rc.VoteRank = 1 THEN rc.Candidate END) AS Winning_Candidate,
-    MAX(CASE WHEN rc.VoteRank = 2 THEN rc.Candidate END) AS Runnerup_Candidate
-FROM 
-    RankedCandidates rc
-JOIN 
-    constituencywise_results cr ON rc.Constituency_ID = cr.Constituency_ID
-GROUP BY 
-    cr.Constituency_Name
-ORDER BY 
-    cr.Constituency_Name;
-
-
----For the state of Maharashtra, what are the total number of seats, total number of candidates, total number of parties, total votes (including EVM and postal), and the breakdown of EVM and postal votes?---
-SELECT 
-    COUNT(DISTINCT cr.Constituency_ID) AS Total_Seats,
-    COUNT(DISTINCT cd.Candidate) AS Total_Candidates,
-    COUNT(DISTINCT p.Party) AS Total_Parties,
-    SUM(cd.EVM_Votes + cd.Postal_Votes) AS Total_Votes,
-    SUM(cd.EVM_Votes) AS Total_EVM_Votes,
-    SUM(cd.Postal_Votes) AS Total_Postal_Votes
-FROM 
-    constituencywise_results cr
-JOIN 
-    constituencywise_details cd ON cr.Constituency_ID = cd.Constituency_ID
-JOIN 
-    statewise_results sr ON cr.Parliament_Constituency = sr.Parliament_Constituency
-JOIN 
-    states s ON sr.State_ID = s.State_ID
-JOIN 
-    partywise_results p ON cr.Party_ID = p.Party_ID
-WHERE 
-    s.State = 'Maharashtra';
+-- Reusable detail for the original EVM leaderboard and vote-method queries.
+CREATE TEMP VIEW evm_leaders AS
+SELECT g.state, g.constituency, r.seat_id, r.candidate, r.evm, r.postal, r.votes
+FROM ranked r JOIN geography g USING (seat_id)
+WHERE r.evm_place = 1 AND g.status = 'Result Declared';

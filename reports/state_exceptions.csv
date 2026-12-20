@@ -1,0 +1,419 @@
+seat_id,constituency,state_id,raw_state,lookup_state
+U011,Andaman & Nicobar Islands,U01,Himachal Pradesh,Andaman & Nicobar Islands
+U021,Chandigarh,U02,Himachal Pradesh,Chandigarh
+S261,SURGUJA,S26,Himachal Pradesh,Chhattisgarh
+S2610,BASTAR,S26,Himachal Pradesh,Chhattisgarh
+S2611,KANKER,S26,Himachal Pradesh,Chhattisgarh
+S262,RAIGARH,S26,Himachal Pradesh,Chhattisgarh
+S263,JANJGIR-CHAMPA,S26,Himachal Pradesh,Chhattisgarh
+S264,KORBA,S26,Himachal Pradesh,Chhattisgarh
+S265,BILASPUR,S26,Himachal Pradesh,Chhattisgarh
+S266,RAJNANDGAON,S26,Himachal Pradesh,Chhattisgarh
+S267,DURG,S26,Himachal Pradesh,Chhattisgarh
+S268,RAIPUR,S26,Himachal Pradesh,Chhattisgarh
+S269,MAHASAMUND,S26,Himachal Pradesh,Chhattisgarh
+U031,Daman & Diu,U03,Himachal Pradesh,Dadra & Nagar Haveli and Daman & Diu
+U032,Dadar & Nagar Haveli,U03,Himachal Pradesh,Dadra & Nagar Haveli and Daman & Diu
+U051,Chandni Chowk,U05,Himachal Pradesh,Delhi
+U052,North-East Delhi,U05,Himachal Pradesh,Delhi
+U053,East Delhi,U05,Himachal Pradesh,Delhi
+U054,New Delhi,U05,Himachal Pradesh,Delhi
+U055,North-West Delhi,U05,Himachal Pradesh,Delhi
+U056,West Delhi,U05,Himachal Pradesh,Delhi
+U057,South Delhi,U05,Himachal Pradesh,Delhi
+U081,BARAMULLA,U08,West Bengal,Jammu and Kashmir
+U082,SRINAGAR,U08,West Bengal,Jammu and Kashmir
+U083,ANANTNAG-RAJOURI,U08,West Bengal,Jammu and Kashmir
+U084,UDHAMPUR,U08,West Bengal,Jammu and Kashmir
+U085,JAMMU,U08,West Bengal,Jammu and Kashmir
+S271,Rajmahal,S27,Himachal Pradesh,Jharkhand
+S2710,Singhbhum,S27,Himachal Pradesh,Jharkhand
+S2711,Khunti,S27,Himachal Pradesh,Jharkhand
+S2712,Lohardaga,S27,Himachal Pradesh,Jharkhand
+S2713,Palamau,S27,Himachal Pradesh,Jharkhand
+S2714,Hazaribagh,S27,Himachal Pradesh,Jharkhand
+S272,Dumka,S27,Himachal Pradesh,Jharkhand
+S273,Godda,S27,Himachal Pradesh,Jharkhand
+S274,Chatra,S27,Himachal Pradesh,Jharkhand
+S275,Kodarma,S27,Himachal Pradesh,Jharkhand
+S276,Giridih,S27,Himachal Pradesh,Jharkhand
+S277,Dhanbad,S27,Himachal Pradesh,Jharkhand
+S278,Ranchi,S27,Himachal Pradesh,Jharkhand
+S279,Jamshedpur,S27,Himachal Pradesh,Jharkhand
+S101,Chikkodi,S10,Himachal Pradesh,Karnataka
+S1010,Haveri,S10,Himachal Pradesh,Karnataka
+S1011,Dharwad,S10,Himachal Pradesh,Karnataka
+S1012,Uttara Kannada,S10,Himachal Pradesh,Karnataka
+S1013,Davanagere,S10,Himachal Pradesh,Karnataka
+S1014,Shimoga,S10,Himachal Pradesh,Karnataka
+S1015,Udupi Chikmagalur,S10,Himachal Pradesh,Karnataka
+S1016,Hassan,S10,Himachal Pradesh,Karnataka
+S1017,Dakshina Kannada,S10,Himachal Pradesh,Karnataka
+S1018,Chitradurga,S10,Himachal Pradesh,Karnataka
+S1019,Tumkur,S10,Himachal Pradesh,Karnataka
+S102,Belgaum,S10,Himachal Pradesh,Karnataka
+S1020,Mandya,S10,Himachal Pradesh,Karnataka
+S1021,Mysore,S10,Himachal Pradesh,Karnataka
+S1022,Chamarajanagar,S10,Himachal Pradesh,Karnataka
+S1023,Bangalore Rural,S10,Himachal Pradesh,Karnataka
+S1024,Bangalore North,S10,Himachal Pradesh,Karnataka
+S1025,Bangalore central,S10,Himachal Pradesh,Karnataka
+S1026,Bangalore South,S10,Himachal Pradesh,Karnataka
+S1027,Chikkballapur,S10,Himachal Pradesh,Karnataka
+S1028,Kolar,S10,Himachal Pradesh,Karnataka
+S103,Bagalkot,S10,Himachal Pradesh,Karnataka
+S104,Bijapur,S10,Himachal Pradesh,Karnataka
+S105,Gulbarga,S10,Himachal Pradesh,Karnataka
+S106,Raichur,S10,Himachal Pradesh,Karnataka
+S107,Bidar,S10,Himachal Pradesh,Karnataka
+S108,Koppal,S10,Himachal Pradesh,Karnataka
+S109,Bellary,S10,Himachal Pradesh,Karnataka
+S111,Kasaragod,S11,Himachal Pradesh,Kerala
+S1110,Thrissur,S11,Himachal Pradesh,Kerala
+S1111,Chalakudy,S11,Himachal Pradesh,Kerala
+S1112,Ernakulam,S11,Himachal Pradesh,Kerala
+S1113,Idukki,S11,Himachal Pradesh,Kerala
+S1114,Kottayam,S11,Himachal Pradesh,Kerala
+S1115,Alappuzha,S11,Himachal Pradesh,Kerala
+S1116,Mavelikkara,S11,Himachal Pradesh,Kerala
+S1117,Pathanamthitta,S11,Himachal Pradesh,Kerala
+S1118,Kollam,S11,Himachal Pradesh,Kerala
+S1119,Attingal,S11,Himachal Pradesh,Kerala
+S112,Kannur,S11,Himachal Pradesh,Kerala
+S1120,Thiruvananthapuram,S11,Himachal Pradesh,Kerala
+S113,Vadakara,S11,Himachal Pradesh,Kerala
+S114,Wayanad,S11,Himachal Pradesh,Kerala
+S115,Kozhikode,S11,Himachal Pradesh,Kerala
+S116,Malappuram,S11,Himachal Pradesh,Kerala
+S117,Ponnani,S11,Himachal Pradesh,Kerala
+S118,Palakkad,S11,Himachal Pradesh,Kerala
+S119,Alathur,S11,Himachal Pradesh,Kerala
+U091,Ladakh,U09,West Bengal,Ladakh
+S121,MORENA,S12,Himachal Pradesh,Madhya Pradesh
+S1210,REWA,S12,Himachal Pradesh,Madhya Pradesh
+S1211,SIDHI,S12,Himachal Pradesh,Madhya Pradesh
+S1212,SHAHDOL,S12,Himachal Pradesh,Madhya Pradesh
+S1213,JABALPUR,S12,Himachal Pradesh,Madhya Pradesh
+S1214,MANDLA,S12,Himachal Pradesh,Madhya Pradesh
+S1215,BALAGHAT,S12,Himachal Pradesh,Madhya Pradesh
+S1216,CHHINDWARA,S12,Himachal Pradesh,Madhya Pradesh
+S1217,HOSHANGABAD,S12,Himachal Pradesh,Madhya Pradesh
+S1218,VIDISHA,S12,Himachal Pradesh,Madhya Pradesh
+S1219,BHOPAL,S12,Himachal Pradesh,Madhya Pradesh
+S122,BHIND,S12,Himachal Pradesh,Madhya Pradesh
+S1220,RAJGARH,S12,Himachal Pradesh,Madhya Pradesh
+S1221,DEWAS,S12,Himachal Pradesh,Madhya Pradesh
+S1222,UJJAIN,S12,Himachal Pradesh,Madhya Pradesh
+S1223,MANDSOUR,S12,Himachal Pradesh,Madhya Pradesh
+S1224,RATLAM,S12,Himachal Pradesh,Madhya Pradesh
+S1225,DHAR,S12,Himachal Pradesh,Madhya Pradesh
+S1226,INDORE,S12,Himachal Pradesh,Madhya Pradesh
+S1227,KHARGONE,S12,Himachal Pradesh,Madhya Pradesh
+S1228,KHANDWA,S12,Himachal Pradesh,Madhya Pradesh
+S1229,BETUL,S12,Himachal Pradesh,Madhya Pradesh
+S123,GWALIOR,S12,Himachal Pradesh,Madhya Pradesh
+S124,GUNA,S12,Himachal Pradesh,Madhya Pradesh
+S125,SAGAR,S12,Himachal Pradesh,Madhya Pradesh
+S126,TIKAMGARH,S12,Himachal Pradesh,Madhya Pradesh
+S127,DAMOH,S12,Himachal Pradesh,Madhya Pradesh
+S128,KHAJURAHO,S12,Himachal Pradesh,Madhya Pradesh
+S129,SATNA,S12,Himachal Pradesh,Madhya Pradesh
+S131,Nandurbar,S13,Himachal Pradesh,Maharashtra
+S1310,Nagpur,S13,Himachal Pradesh,Maharashtra
+S1311,Bhandara Gondiya,S13,Himachal Pradesh,Maharashtra
+S1312,Gadchiroli - Chimur,S13,Himachal Pradesh,Maharashtra
+S1313,Chandrapur,S13,Himachal Pradesh,Maharashtra
+S1314,Yavatmal- Washim,S13,Himachal Pradesh,Maharashtra
+S1315,Hingoli,S13,Himachal Pradesh,Maharashtra
+S1316,Nanded,S13,Himachal Pradesh,Maharashtra
+S1317,Parbhani,S13,Himachal Pradesh,Maharashtra
+S1318,Jalna,S13,Himachal Pradesh,Maharashtra
+S1319,Aurangabad,S13,Himachal Pradesh,Maharashtra
+S132,Dhule,S13,Himachal Pradesh,Maharashtra
+S1320,Dindori,S13,Himachal Pradesh,Maharashtra
+S1321,Nashik,S13,Himachal Pradesh,Maharashtra
+S1322,Palghar,S13,Himachal Pradesh,Maharashtra
+S1323,Bhiwandi,S13,Himachal Pradesh,Maharashtra
+S1324,Kalyan,S13,Himachal Pradesh,Maharashtra
+S1325,Thane,S13,Himachal Pradesh,Maharashtra
+S1326,Mumbai North,S13,Himachal Pradesh,Maharashtra
+S1327,Mumbai North West,S13,Himachal Pradesh,Maharashtra
+S1328,Mumbai North East,S13,Himachal Pradesh,Maharashtra
+S1329,Mumbai North Central,S13,Himachal Pradesh,Maharashtra
+S133,Jalgaon,S13,Himachal Pradesh,Maharashtra
+S1330,Mumbai South Central,S13,Himachal Pradesh,Maharashtra
+S1331,Mumbai South,S13,Himachal Pradesh,Maharashtra
+S1332,Raigad,S13,Himachal Pradesh,Maharashtra
+S1333,Maval,S13,Himachal Pradesh,Maharashtra
+S1334,Pune,S13,Himachal Pradesh,Maharashtra
+S1335,Baramati,S13,Himachal Pradesh,Maharashtra
+S1336,Shirur,S13,Himachal Pradesh,Maharashtra
+S1337,Ahmednagar,S13,Himachal Pradesh,Maharashtra
+S1338,Shirdi,S13,Himachal Pradesh,Maharashtra
+S1339,Beed,S13,Himachal Pradesh,Maharashtra
+S134,Raver,S13,Himachal Pradesh,Maharashtra
+S1340,Osmanabad,S13,Himachal Pradesh,Maharashtra
+S1341,Latur,S13,Himachal Pradesh,Maharashtra
+S1342,Solapur,S13,Himachal Pradesh,Maharashtra
+S1343,Madha,S13,Himachal Pradesh,Maharashtra
+S1344,Sangli,S13,Himachal Pradesh,Maharashtra
+S1345,Satara,S13,Himachal Pradesh,Maharashtra
+S1346,Ratnagiri- Sindhudurg,S13,Himachal Pradesh,Maharashtra
+S1347,Kolhapur,S13,Himachal Pradesh,Maharashtra
+S1348,Hatkanangale,S13,Himachal Pradesh,Maharashtra
+S135,Buldhana,S13,Himachal Pradesh,Maharashtra
+S136,Akola,S13,Himachal Pradesh,Maharashtra
+S137,Amravati,S13,Himachal Pradesh,Maharashtra
+S138,Wardha,S13,Himachal Pradesh,Maharashtra
+S139,Ramtek,S13,Himachal Pradesh,Maharashtra
+S141,Inner Manipur,S14,Himachal Pradesh,Manipur
+S142,Outer Manipur,S14,Himachal Pradesh,Manipur
+S151,Shillong,S15,Himachal Pradesh,Meghalaya
+S152,Tura,S15,Himachal Pradesh,Meghalaya
+S161,MIZORAM,S16,Himachal Pradesh,Mizoram
+S171,Nagaland,S17,Himachal Pradesh,Nagaland
+S181,Bargarh,S18,Himachal Pradesh,Odisha
+S1810,Bolangir,S18,Himachal Pradesh,Odisha
+S1811,Kalahandi,S18,Himachal Pradesh,Odisha
+S1812,Nabarangpur,S18,Himachal Pradesh,Odisha
+S1813,Kandhamal,S18,Himachal Pradesh,Odisha
+S1814,Cuttack,S18,Himachal Pradesh,Odisha
+S1815,Kendrapara,S18,Himachal Pradesh,Odisha
+S1816,Jagatsinghpur,S18,Himachal Pradesh,Odisha
+S1817,Puri,S18,Himachal Pradesh,Odisha
+S1818,Bhubaneswar,S18,Himachal Pradesh,Odisha
+S1819,Aska,S18,Himachal Pradesh,Odisha
+S182,Sundargarh,S18,Himachal Pradesh,Odisha
+S1820,Berhampur,S18,Himachal Pradesh,Odisha
+S1821,Koraput,S18,Himachal Pradesh,Odisha
+S183,Sambalpur,S18,Himachal Pradesh,Odisha
+S184,Keonjhar,S18,Himachal Pradesh,Odisha
+S185,Mayurbhanj,S18,Himachal Pradesh,Odisha
+S186,Balasore,S18,Himachal Pradesh,Odisha
+S187,Bhadrak,S18,Himachal Pradesh,Odisha
+S188,Jajpur,S18,Himachal Pradesh,Odisha
+S189,Dhenkanal,S18,Himachal Pradesh,Odisha
+S191,Gurdaspur,S19,Himachal Pradesh,Punjab
+S1910,Firozpur,S19,Himachal Pradesh,Punjab
+S1911,Bathinda,S19,Himachal Pradesh,Punjab
+S1912,Sangrur,S19,Himachal Pradesh,Punjab
+S1913,Patiala,S19,Himachal Pradesh,Punjab
+S192,Amritsar,S19,Himachal Pradesh,Punjab
+S193,Khadoor Sahib,S19,Himachal Pradesh,Punjab
+S194,Jalandhar,S19,Himachal Pradesh,Punjab
+S195,Hoshiarpur,S19,Himachal Pradesh,Punjab
+S196,Anandpur Sahib,S19,Himachal Pradesh,Punjab
+S197,Ludhiana,S19,Himachal Pradesh,Punjab
+S198,Fatehgarh Sahib,S19,Himachal Pradesh,Punjab
+S199,Faridkot,S19,Himachal Pradesh,Punjab
+S201,GANGANAGAR,S20,Himachal Pradesh,Rajasthan
+S2010,KARAULI-DHOLPUR,S20,Himachal Pradesh,Rajasthan
+S2011,DAUSA,S20,Himachal Pradesh,Rajasthan
+S2012,TONK-SAWAI MADHOPUR,S20,Himachal Pradesh,Rajasthan
+S2013,AJMER,S20,Himachal Pradesh,Rajasthan
+S2014,NAGAUR,S20,Himachal Pradesh,Rajasthan
+S2015,PALI,S20,Himachal Pradesh,Rajasthan
+S2016,JODHPUR,S20,Himachal Pradesh,Rajasthan
+S2017,BARMER,S20,Himachal Pradesh,Rajasthan
+S2018,JALORE,S20,Himachal Pradesh,Rajasthan
+S2019,UDAIPUR,S20,Himachal Pradesh,Rajasthan
+S202,BIKANER,S20,Himachal Pradesh,Rajasthan
+S2020,BANSWARA,S20,Himachal Pradesh,Rajasthan
+S2021,CHITTORGARH,S20,Himachal Pradesh,Rajasthan
+S2022,RAJSAMAND,S20,Himachal Pradesh,Rajasthan
+S2023,BHILWARA,S20,Himachal Pradesh,Rajasthan
+S2024,KOTA,S20,Himachal Pradesh,Rajasthan
+S2025,JHALAWAR-BARAN,S20,Himachal Pradesh,Rajasthan
+S203,CHURU,S20,Himachal Pradesh,Rajasthan
+S204,JHUNJHUNU,S20,Himachal Pradesh,Rajasthan
+S205,SIKAR,S20,Himachal Pradesh,Rajasthan
+S206,JAIPUR RURAL,S20,Himachal Pradesh,Rajasthan
+S207,JAIPUR,S20,Himachal Pradesh,Rajasthan
+S208,ALWAR,S20,Himachal Pradesh,Rajasthan
+S209,BHARATPUR,S20,Himachal Pradesh,Rajasthan
+S211,Sikkim,S21,Himachal Pradesh,Sikkim
+S221,TIRUVALLUR,S22,Himachal Pradesh,Tamil Nadu
+S2210,DHARMAPURI,S22,Himachal Pradesh,Tamil Nadu
+S2211,TIRUVANNAMALAI,S22,Himachal Pradesh,Tamil Nadu
+S2212,ARANI,S22,Himachal Pradesh,Tamil Nadu
+S2213,VILUPPURAM,S22,Himachal Pradesh,Tamil Nadu
+S2214,KALLAKURICHI,S22,Himachal Pradesh,Tamil Nadu
+S2215,SALEM,S22,Himachal Pradesh,Tamil Nadu
+S2216,NAMAKKAL,S22,Himachal Pradesh,Tamil Nadu
+S2217,ERODE,S22,Himachal Pradesh,Tamil Nadu
+S2218,TIRUPPUR,S22,Himachal Pradesh,Tamil Nadu
+S2219,NILGIRIS,S22,Himachal Pradesh,Tamil Nadu
+S222,CHENNAI NORTH,S22,Himachal Pradesh,Tamil Nadu
+S2220,COIMBATORE,S22,Himachal Pradesh,Tamil Nadu
+S2221,POLLACHI,S22,Himachal Pradesh,Tamil Nadu
+S2222,DINDIGUL,S22,Himachal Pradesh,Tamil Nadu
+S2223,KARUR,S22,Himachal Pradesh,Tamil Nadu
+S2224,TIRUCHIRAPPALLI,S22,Himachal Pradesh,Tamil Nadu
+S2225,PERAMBALUR,S22,Himachal Pradesh,Tamil Nadu
+S2226,CUDDALORE,S22,Himachal Pradesh,Tamil Nadu
+S2227,CHIDAMBARAM,S22,Himachal Pradesh,Tamil Nadu
+S2228,MAYILADUTHURAI,S22,Himachal Pradesh,Tamil Nadu
+S2229,NAGAPATTINAM,S22,Himachal Pradesh,Tamil Nadu
+S223,CHENNAI SOUTH,S22,Himachal Pradesh,Tamil Nadu
+S2230,THANJAVUR,S22,Himachal Pradesh,Tamil Nadu
+S2231,SIVAGANGA,S22,Himachal Pradesh,Tamil Nadu
+S2232,MADURAI,S22,Himachal Pradesh,Tamil Nadu
+S2233,THENI,S22,Himachal Pradesh,Tamil Nadu
+S2234,VIRUDHUNAGAR,S22,Himachal Pradesh,Tamil Nadu
+S2235,RAMANATHAPURAM,S22,Himachal Pradesh,Tamil Nadu
+S2236,THOOTHUKKUDI,S22,Himachal Pradesh,Tamil Nadu
+S2237,TENKASI,S22,Himachal Pradesh,Tamil Nadu
+S2238,TIRUNELVELI,S22,Himachal Pradesh,Tamil Nadu
+S2239,KANNIYAKUMARI,S22,Himachal Pradesh,Tamil Nadu
+S224,CHENNAI CENTRAL,S22,Himachal Pradesh,Tamil Nadu
+S225,SRIPERUMBUDUR,S22,Himachal Pradesh,Tamil Nadu
+S226,KANCHEEPURAM,S22,Himachal Pradesh,Tamil Nadu
+S227,ARAKKONAM,S22,Himachal Pradesh,Tamil Nadu
+S228,VELLORE,S22,Himachal Pradesh,Tamil Nadu
+S229,KRISHNAGIRI,S22,Himachal Pradesh,Tamil Nadu
+S291,Adilabad,S29,Himachal Pradesh,Telangana
+S2910,Chevella,S29,Himachal Pradesh,Telangana
+S2911,Mahbubnagar,S29,Himachal Pradesh,Telangana
+S2912,Nagarkurnool,S29,Himachal Pradesh,Telangana
+S2913,Nalgonda,S29,Himachal Pradesh,Telangana
+S2914,Bhongir,S29,Himachal Pradesh,Telangana
+S2915,Warangal,S29,Himachal Pradesh,Telangana
+S2916,Mahabubabad,S29,Himachal Pradesh,Telangana
+S2917,Khammam,S29,Himachal Pradesh,Telangana
+S292,Peddapalle,S29,Himachal Pradesh,Telangana
+S293,Karimnagar,S29,Himachal Pradesh,Telangana
+S294,Nizamabad,S29,Himachal Pradesh,Telangana
+S295,Zahirabad,S29,Himachal Pradesh,Telangana
+S296,Medak,S29,Himachal Pradesh,Telangana
+S297,Malkajgiri,S29,Himachal Pradesh,Telangana
+S298,Secunderabad,S29,Himachal Pradesh,Telangana
+S299,Hyderabad,S29,Himachal Pradesh,Telangana
+S231,Tripura West,S23,Himachal Pradesh,Tripura
+S232,Tripura East,S23,Himachal Pradesh,Tripura
+S241,Saharanpur,S24,Himachal Pradesh,Uttar Pradesh
+S2410,Meerut,S24,Himachal Pradesh,Uttar Pradesh
+S2411,Baghpat,S24,Himachal Pradesh,Uttar Pradesh
+S2412,Ghaziabad,S24,Himachal Pradesh,Uttar Pradesh
+S2413,Gautam Buddha Nagar,S24,Himachal Pradesh,Uttar Pradesh
+S2414,Bulandshahr,S24,Himachal Pradesh,Uttar Pradesh
+S2415,Aligarh,S24,Himachal Pradesh,Uttar Pradesh
+S2416,Hathras,S24,Himachal Pradesh,Uttar Pradesh
+S2417,Mathura,S24,Himachal Pradesh,Uttar Pradesh
+S2418,Agra,S24,Himachal Pradesh,Uttar Pradesh
+S2419,Fatehpur Sikri,S24,Himachal Pradesh,Uttar Pradesh
+S242,Kairana,S24,Himachal Pradesh,Uttar Pradesh
+S2420,Firozabad,S24,Himachal Pradesh,Uttar Pradesh
+S2421,Mainpuri,S24,Himachal Pradesh,Uttar Pradesh
+S2422,Etah,S24,Himachal Pradesh,Uttar Pradesh
+S2423,Badaun,S24,Himachal Pradesh,Uttar Pradesh
+S2424,Aonla,S24,Himachal Pradesh,Uttar Pradesh
+S2425,Bareilly,S24,Himachal Pradesh,Uttar Pradesh
+S2426,Pilibhit,S24,Himachal Pradesh,Uttar Pradesh
+S2427,Shahjahanpur,S24,Himachal Pradesh,Uttar Pradesh
+S2428,Kheri,S24,Himachal Pradesh,Uttar Pradesh
+S2429,Dhaurahra,S24,Himachal Pradesh,Uttar Pradesh
+S243,Muzaffarnagar,S24,Himachal Pradesh,Uttar Pradesh
+S2430,Sitapur,S24,Himachal Pradesh,Uttar Pradesh
+S2431,Hardoi,S24,Himachal Pradesh,Uttar Pradesh
+S2432,Misrikh,S24,Himachal Pradesh,Uttar Pradesh
+S2433,Unnao,S24,Himachal Pradesh,Uttar Pradesh
+S2434,Mohanlalganj,S24,Himachal Pradesh,Uttar Pradesh
+S2435,Lucknow,S24,Himachal Pradesh,Uttar Pradesh
+S2436,Rae Bareli,S24,Himachal Pradesh,Uttar Pradesh
+S2437,Amethi,S24,Himachal Pradesh,Uttar Pradesh
+S2438,Sultanpur,S24,Himachal Pradesh,Uttar Pradesh
+S2439,Pratapgarh,S24,Himachal Pradesh,Uttar Pradesh
+S244,Bijnor,S24,Himachal Pradesh,Uttar Pradesh
+S2440,Farrukhabad,S24,Himachal Pradesh,Uttar Pradesh
+S2441,Etawah,S24,Himachal Pradesh,Uttar Pradesh
+S2442,Kannauj,S24,Himachal Pradesh,Uttar Pradesh
+S2443,Kanpur,S24,Himachal Pradesh,Uttar Pradesh
+S2444,Akbarpur,S24,Himachal Pradesh,Uttar Pradesh
+S2445,Jalaun,S24,Himachal Pradesh,Uttar Pradesh
+S2446,Jhansi,S24,Himachal Pradesh,Uttar Pradesh
+S2447,Hamirpur,S24,Himachal Pradesh,Uttar Pradesh
+S2448,Banda,S24,Himachal Pradesh,Uttar Pradesh
+S2449,Fatehpur,S24,Himachal Pradesh,Uttar Pradesh
+S245,Nagina,S24,Himachal Pradesh,Uttar Pradesh
+S2450,Kaushambi,S24,Himachal Pradesh,Uttar Pradesh
+S2451,Phulpur,S24,Himachal Pradesh,Uttar Pradesh
+S2452,Allahabad,S24,Himachal Pradesh,Uttar Pradesh
+S2453,Barabanki,S24,Himachal Pradesh,Uttar Pradesh
+S2454,Faizabad,S24,Himachal Pradesh,Uttar Pradesh
+S2455,Ambedkar Nagar,S24,Himachal Pradesh,Uttar Pradesh
+S2456,Baharaich,S24,Himachal Pradesh,Uttar Pradesh
+S2457,Kaiserganj,S24,Himachal Pradesh,Uttar Pradesh
+S2458,Shrawasti,S24,Himachal Pradesh,Uttar Pradesh
+S2459,Gonda,S24,Himachal Pradesh,Uttar Pradesh
+S246,Moradabad,S24,Himachal Pradesh,Uttar Pradesh
+S2460,Domariyaganj,S24,Himachal Pradesh,Uttar Pradesh
+S2461,Basti,S24,Himachal Pradesh,Uttar Pradesh
+S2462,Sant Kabir Nagar,S24,Himachal Pradesh,Uttar Pradesh
+S2463,Maharajganj,S24,Himachal Pradesh,Uttar Pradesh
+S2464,Gorakhpur,S24,Himachal Pradesh,Uttar Pradesh
+S2465,Kushi Nagar,S24,Himachal Pradesh,Uttar Pradesh
+S2466,Deoria,S24,Himachal Pradesh,Uttar Pradesh
+S2467,Bansgaon,S24,Himachal Pradesh,Uttar Pradesh
+S2468,Lalganj,S24,Himachal Pradesh,Uttar Pradesh
+S2469,Azamgarh,S24,Himachal Pradesh,Uttar Pradesh
+S247,Rampur,S24,Himachal Pradesh,Uttar Pradesh
+S2470,Ghosi,S24,Himachal Pradesh,Uttar Pradesh
+S2471,Salempur,S24,Himachal Pradesh,Uttar Pradesh
+S2472,Ballia,S24,Himachal Pradesh,Uttar Pradesh
+S2473,Jaunpur,S24,Himachal Pradesh,Uttar Pradesh
+S2474,Machhlishahr,S24,Himachal Pradesh,Uttar Pradesh
+S2475,Ghazipur,S24,Himachal Pradesh,Uttar Pradesh
+S2476,Chandauli,S24,Himachal Pradesh,Uttar Pradesh
+S2477,Varanasi,S24,Himachal Pradesh,Uttar Pradesh
+S2478,Bhadohi,S24,Himachal Pradesh,Uttar Pradesh
+S2479,Mirzapur,S24,Himachal Pradesh,Uttar Pradesh
+S248,Sambhal,S24,Himachal Pradesh,Uttar Pradesh
+S2480,Robertsganj,S24,Himachal Pradesh,Uttar Pradesh
+S249,Amroha,S24,Himachal Pradesh,Uttar Pradesh
+S281,Tehri Garhwal,S28,Himachal Pradesh,Uttarakhand
+S282,Garhwal,S28,Himachal Pradesh,Uttarakhand
+S283,Almora,S28,Himachal Pradesh,Uttarakhand
+S284,Nainital-Udhamsingh Nagar,S28,Himachal Pradesh,Uttarakhand
+S285,Haridwar,S28,Himachal Pradesh,Uttarakhand
+S251,Coochbehar,S25,Himachal Pradesh,West Bengal
+S2510,Baharampur,S25,Himachal Pradesh,West Bengal
+S2511,Murshidabad,S25,Himachal Pradesh,West Bengal
+S2512,Krishnanagar,S25,Himachal Pradesh,West Bengal
+S2513,Ranaghat,S25,Himachal Pradesh,West Bengal
+S2514,Bangaon,S25,Himachal Pradesh,West Bengal
+S2515,Barrackpur,S25,Himachal Pradesh,West Bengal
+S2516,Dum dum,S25,Himachal Pradesh,West Bengal
+S2517,Barasat,S25,Himachal Pradesh,West Bengal
+S2518,Basirhat,S25,Himachal Pradesh,West Bengal
+S2519,Joynagar,S25,Himachal Pradesh,West Bengal
+S252,Alipurduars,S25,Himachal Pradesh,West Bengal
+S2520,Mathurapur,S25,Himachal Pradesh,West Bengal
+S2521,Diamond harbour,S25,Himachal Pradesh,West Bengal
+S2522,Jadavpur,S25,Himachal Pradesh,West Bengal
+S2523,Kolkata Dakshin,S25,Himachal Pradesh,West Bengal
+S2524,Kolkata Uttar,S25,Himachal Pradesh,West Bengal
+S2525,Howrah,S25,Himachal Pradesh,West Bengal
+S2526,Uluberia,S25,Himachal Pradesh,West Bengal
+S2527,Srerampur,S25,Himachal Pradesh,West Bengal
+S2528,Hooghly,S25,Himachal Pradesh,West Bengal
+S2529,Arambagh,S25,Himachal Pradesh,West Bengal
+S253,Jalpaiguri,S25,Himachal Pradesh,West Bengal
+S2530,Tamluk,S25,Himachal Pradesh,West Bengal
+S2531,Kanthi,S25,Himachal Pradesh,West Bengal
+S2532,Ghatal,S25,Himachal Pradesh,West Bengal
+S2533,Jhargram,S25,Himachal Pradesh,West Bengal
+S2534,Medinipur,S25,Himachal Pradesh,West Bengal
+S2535,Purulia,S25,Himachal Pradesh,West Bengal
+S2536,Bankura,S25,Himachal Pradesh,West Bengal
+S2537,Bishnupur,S25,Himachal Pradesh,West Bengal
+S2538,Bardhaman Purba,S25,Himachal Pradesh,West Bengal
+S2539,Bardhaman-Durgapur,S25,Himachal Pradesh,West Bengal
+S254,Darjeeling,S25,Himachal Pradesh,West Bengal
+S2540,Asansol,S25,Himachal Pradesh,West Bengal
+S2541,Bolpur,S25,Himachal Pradesh,West Bengal
+S2542,Birbhum,S25,Himachal Pradesh,West Bengal
+S255,Raiganj,S25,Himachal Pradesh,West Bengal
+S256,Balurghat,S25,Himachal Pradesh,West Bengal
+S257,Maldaha Uttar,S25,Himachal Pradesh,West Bengal
+S258,Maldaha Dakshin,S25,Himachal Pradesh,West Bengal
+S259,Jangipur,S25,Himachal Pradesh,West Bengal

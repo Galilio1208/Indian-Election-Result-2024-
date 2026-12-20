@@ -1,40 +1,61 @@
 # India's 2024 general election in SQL
 
-**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208) · [MRI capacity planning](https://github.com/Galilio1208/Healthcare-Capacity-Planning-Analytics) · [Grid peak response](https://github.com/Galilio1208/Energy-Demand-Optimization-Analytics)
+**Saurabh Malik** · [Analytics portfolio](https://github.com/Galilio1208)
 
-[SQL Server queries](Indian_election_result.sql) · [Query document](SQL%20Queries.docx)
+**All 543 seats reconcile by party. Yet 418 constituency records carry a state label that conflicts with their state ID.** Grouping by the raw label would give Himachal Pradesh 416 seats. The lookup assigns it four. A national seat count alone would miss the error.
 
-## Can the seat totals and state labels be trusted?
+[Seat register](reports/seats.csv) · [State totals](reports/states.csv) · [State exceptions](reports/state_exceptions.csv) · [Contested margins](reports/contests.csv) · [SQL analysis](Indian_election_result.sql)
 
-The results contain **543 constituencies** and the party totals sum to **543 seats**. That national reconciliation passes even though **418 of 543 state labels** in the statewise file differ from the state lookup for the same ID. Use the lookup for state reporting and investigate the discrepancies before publication.
+## What to check before publishing
 
-For example, Mumbai North West has a margin of 48 votes. Its state ID, S13, maps to Maharashtra. The raw statewise text says Himachal Pradesh. Surat has a zero margin because the seat was uncontested. Exclude uncontested seats when ranking close races.
+1. **Build state reports from IDs.** Match the state code and local constituency number to the constituency ID. Check the parliamentary label independently. Aurangabad, Hamirpur and Maharajganj each appear in two states. Combining seats by name would collapse six seats into three. Send the 418 conflicting labels to the data owner for verification.
+2. **Keep all votes in the denominator.** The files record 641,618,937 electronic votes and 3,744,508 postal votes. Their sum of **645,363,445** includes 6,372,220 votes for None of the Above (NOTA). Counting NOTA as a candidate would change the runner-up in Indore. Its 218,674 votes exceed the second candidate’s 51,659.
+3. **Rank only contested seats.** Surat contributes one seat and has no runner-up. Its source margin of zero becomes a blank in the seat register. Of the remaining 542 contests, 17 have margins below 5,000 votes. Mumbai North West has the smallest margin at 48.
 
-## Reproduce the checks
+## Why both voting methods matter
 
-Import the five CSVs into a scratch SQL Server database with table names matching the filenames. Convert spaces and punctuation in column names to the identifiers in the [query file](Indian_election_result.sql). Keep state and constituency identifiers as text. The original script adds an alliance field and updates records, so run that section once on a working copy.
+In two constituencies the candidate with the most electronic voting machine (EVM) votes finished second on combined votes. The chart compares the final winner with the runner-up by voting method. The two differences add to the published margin in every contested seat.
 
-```sql
-SELECT COUNT(*) AS result_rows,
-       COUNT(DISTINCT Parliament_Constituency) AS distinct_seats
-FROM constituencywise_results;
+![Mumbai North West combines a one-vote EVM deficit with a 49-vote postal advantage. Jajpur combines a 469-vote EVM deficit with a 2,056-vote postal advantage.](reports/margin.svg)
 
-SELECT SUM(Won) AS seats_won FROM partywise_results;
+[Inspect all 542 margins](reports/contests.csv) · [Top ten constituency EVM leaders by votes](reports/evm_top_ten.csv)
 
-SELECT COUNT(*) AS state_label_mismatches
-FROM statewise_results AS r
-LEFT JOIN states AS s ON r.State_ID = s.State_ID
-WHERE s.State_ID IS NULL OR r.State IS NULL OR r.State <> s.State;
+## Reproduce the audit
+
+Use Python 3.10 or newer with SQLite 3.25 or newer. Both commands run offline from the repository root using the Python standard library.
+
+```bash
+python audit.py
+python -m unittest -v
 ```
 
-## Follow the joins
+The [runner](audit.py) creates an in-memory database from the [schema](schema.sql), loads all five CSVs and executes the [SQL](Indian_election_result.sql). A successful run regenerates the [reports](reports/) without changing the inputs. Each run begins with a fresh database. The [tests](test_audit.py) exercise the snapshot and intentionally introduce broken joins, a tie, an incorrect margin, invalid vote totals and offsetting party errors.
 
-| Table | What one row represents |
+To explore the validated tables, pass one read-only query. These examples revisit the original constituency, voting method and state breakdowns.
+
+```bash
+python audit.py --query "SELECT state, constituency, winner, party, margin FROM seats WHERE seat_id = 'S2437'"
+python audit.py --query "SELECT candidate, evm, postal, votes FROM constituencywise_details WHERE seat_id = 'S2417' ORDER BY votes DESC, serial"
+python audit.py --query "SELECT party, seats FROM state_parties WHERE state = 'Andhra Pradesh' ORDER BY seats DESC"
+python audit.py --query "SELECT constituency, winner, runner_up FROM seats WHERE state = 'Maharashtra' ORDER BY constituency"
+```
+
+## What the checks establish
+
+| Input | Grain and controls |
 | --- | --- |
-| [States](states.csv) | State or union territory keyed by State ID |
-| [Statewise results](statewise_results.csv) | Constituency, state ID, status and margin |
-| [Constituency results](constituencywise_results.csv) | Winning result with constituency and party IDs |
-| [Candidate details](constituencywise_details.csv) | Ballot option, including vote totals by method |
-| [Party results](partywise_results.csv) | Seats won by party |
+| [State lookup](states.csv) | 36 state and union territory IDs with unique display labels |
+| [State results](statewise_results.csv) | 543 unique state and local seat number pairs. Preserve the raw label for review. |
+| [Winners](constituencywise_results.csv) | 543 distinct seat IDs. Check winners, votes, margins and party IDs. |
+| [Ballot details](constituencywise_details.csv) | 8,902 entries keyed by seat and serial number. Verify vote arithmetic and reported percentages to rounding precision. |
+| [Party results](partywise_results.csv) | Reconcile [each of 42 winning categories](reports/party_check.csv) independently, including the Independent category. |
 
-Join candidate details through constituency ID. Aggregate votes before joining to a seat-level summary to keep seats from multiplying. The analysis uses common table expressions and window functions to rank candidates, separates electronic and postal votes, and applies the alliance assignments recorded in the script.
+SQL aggregates votes by seat before joining the seat totals. Candidate ranks exclude NOTA and use combined votes. Ties for either of the first two places or for the EVM lead stop the run for review. The 8,360 candidate entries include Surat and count candidacies. A name can recur across seats.
+
+Winner checks allow spacing differences and the uncontested marker. The party comparison handles one standalone dash variant. Four runner-up names include quoted aliases missing from the state file. [Both spellings](reports/runner_exceptions.csv) remain visible for review. A different name beyond these formatting rules blocks the refresh.
+
+## Scope and source history
+
+The five CSVs are the original repository snapshot. The upstream extraction date and procedure are undocumented. These checks establish internal consistency. Confirm the source and geography against the [Election Commission of India](https://results.eci.gov.in/PcResultGenJune2024/index.htm) before external publication. Recorded votes alone cannot establish turnout.
+
+The [original query document](SQL%20Queries.docx) and [SQL Server version](https://github.com/Galilio1208/Indian-Election-Result-2024-/blob/0e3414b1b001232ffc0d3834e8cb97e67420fa3f/Indian_election_result.sql) provide historical context. The [state and party breakdown](reports/state_parties.csv) retains the original script's alliance assumptions as `original_group`. These labels are analytical choices, carry no official status and do not determine the rankings or seat counts.

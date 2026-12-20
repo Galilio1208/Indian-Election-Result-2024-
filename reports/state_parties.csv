@@ -1,0 +1,97 @@
+state_id,state,party_id,party,original_group,seats
+U01,Andaman & Nicobar Islands,369,Bharatiya Janata Party - BJP,NDA,1
+S01,Andhra Pradesh,1745,Telugu Desam - TDP,NDA,16
+S01,Andhra Pradesh,1888,Yuvajana Sramika Rythu Congress Party - YSRCP,Other,4
+S01,Andhra Pradesh,369,Bharatiya Janata Party - BJP,NDA,3
+S01,Andhra Pradesh,860,Janasena Party - JnP,NDA,2
+S02,Arunachal Pradesh,369,Bharatiya Janata Party - BJP,NDA,2
+S03,Assam,369,Bharatiya Janata Party - BJP,NDA,9
+S03,Assam,742,Indian National Congress - INC,I.N.D.I.A,3
+S03,Assam,83,Asom Gana Parishad - AGP,NDA,1
+S03,Assam,1998,"United People’s Party, Liberal - UPPL",Other,1
+S04,Bihar,369,Bharatiya Janata Party - BJP,NDA,12
+S04,Bihar,805,Janata Dal  (United) - JD(U),NDA,12
+S04,Bihar,3165,Lok Janshakti Party(Ram Vilas) - LJPRV,NDA,5
+S04,Bihar,1420,Rashtriya Janata Dal - RJD,I.N.D.I.A,4
+S04,Bihar,742,Indian National Congress - INC,I.N.D.I.A,3
+S04,Bihar,545,Communist Party of India  (Marxist-Leninist)  (Liberation) - CPI(ML)(L),I.N.D.I.A,2
+S04,Bihar,664,Hindustani Awam Morcha (Secular) - HAMS,NDA,1
+S04,Bihar,743,Independent - IND,Other,1
+U02,Chandigarh,742,Indian National Congress - INC,I.N.D.I.A,1
+S26,Chhattisgarh,369,Bharatiya Janata Party - BJP,NDA,10
+S26,Chhattisgarh,742,Indian National Congress - INC,I.N.D.I.A,1
+U03,Dadra & Nagar Haveli and Daman & Diu,369,Bharatiya Janata Party - BJP,NDA,1
+U03,Dadra & Nagar Haveli and Daman & Diu,743,Independent - IND,Other,1
+U05,Delhi,369,Bharatiya Janata Party - BJP,NDA,7
+S05,Goa,369,Bharatiya Janata Party - BJP,NDA,1
+S05,Goa,742,Indian National Congress - INC,I.N.D.I.A,1
+S06,Gujarat,369,Bharatiya Janata Party - BJP,NDA,25
+S06,Gujarat,742,Indian National Congress - INC,I.N.D.I.A,1
+S07,Haryana,369,Bharatiya Janata Party - BJP,NDA,5
+S07,Haryana,742,Indian National Congress - INC,I.N.D.I.A,5
+S08,Himachal Pradesh,369,Bharatiya Janata Party - BJP,NDA,4
+U08,Jammu and Kashmir,369,Bharatiya Janata Party - BJP,NDA,2
+U08,Jammu and Kashmir,834,Jammu & Kashmir National Conference - JKN,I.N.D.I.A,2
+U08,Jammu and Kashmir,743,Independent - IND,Other,1
+S27,Jharkhand,369,Bharatiya Janata Party - BJP,NDA,8
+S27,Jharkhand,852,Jharkhand Mukti Morcha - JMM,I.N.D.I.A,3
+S27,Jharkhand,742,Indian National Congress - INC,I.N.D.I.A,2
+S27,Jharkhand,160,AJSU Party - AJSUP,NDA,1
+S10,Karnataka,369,Bharatiya Janata Party - BJP,NDA,17
+S10,Karnataka,742,Indian National Congress - INC,I.N.D.I.A,9
+S10,Karnataka,804,Janata Dal  (Secular) - JD(S),NDA,2
+S11,Kerala,742,Indian National Congress - INC,I.N.D.I.A,14
+S11,Kerala,772,Indian Union Muslim League - IUML,I.N.D.I.A,2
+S11,Kerala,369,Bharatiya Janata Party - BJP,NDA,1
+S11,Kerala,547,Communist Party of India  (Marxist) - CPI(M),I.N.D.I.A,1
+S11,Kerala,911,Kerala Congress - KEC,I.N.D.I.A,1
+S11,Kerala,1534,Revolutionary Socialist Party - RSP,I.N.D.I.A,1
+U09,Ladakh,743,Independent - IND,Other,1
+U06,Lakshadweep,742,Indian National Congress - INC,I.N.D.I.A,1
+S12,Madhya Pradesh,369,Bharatiya Janata Party - BJP,NDA,29
+S13,Maharashtra,742,Indian National Congress - INC,I.N.D.I.A,13
+S13,Maharashtra,369,Bharatiya Janata Party - BJP,NDA,9
+S13,Maharashtra,3369,Shiv Sena (Uddhav Balasaheb Thackrey) - SHSUBT,I.N.D.I.A,9
+S13,Maharashtra,3620,Nationalist Congress Party Sharadchandra Pawar - NCPSP,I.N.D.I.A,8
+S13,Maharashtra,3529,Shiv Sena - SHS,NDA,7
+S13,Maharashtra,743,Independent - IND,Other,1
+S13,Maharashtra,1142,Nationalist Congress Party - NCP,NDA,1
+S14,Manipur,742,Indian National Congress - INC,I.N.D.I.A,2
+S15,Meghalaya,742,Indian National Congress - INC,I.N.D.I.A,1
+S15,Meghalaya,3388,Voice of the People Party - VOTPP,Other,1
+S16,Mizoram,2757,Zoram People’s Movement - ZPM,Other,1
+S17,Nagaland,742,Indian National Congress - INC,I.N.D.I.A,1
+S18,Odisha,369,Bharatiya Janata Party - BJP,NDA,20
+S18,Odisha,742,Indian National Congress - INC,I.N.D.I.A,1
+U07,Puducherry,742,Indian National Congress - INC,I.N.D.I.A,1
+S19,Punjab,742,Indian National Congress - INC,I.N.D.I.A,7
+S19,Punjab,1,Aam Aadmi Party - AAAP,I.N.D.I.A,3
+S19,Punjab,743,Independent - IND,Other,2
+S19,Punjab,1584,Shiromani Akali Dal - SAD,Other,1
+S20,Rajasthan,369,Bharatiya Janata Party - BJP,NDA,14
+S20,Rajasthan,742,Indian National Congress - INC,I.N.D.I.A,8
+S20,Rajasthan,3482,Bharat Adivasi Party - BHRTADVSIP,I.N.D.I.A,1
+S20,Rajasthan,547,Communist Party of India  (Marxist) - CPI(M),I.N.D.I.A,1
+S20,Rajasthan,2484,Rashtriya Loktantrik Party - RLTP,I.N.D.I.A,1
+S21,Sikkim,1658,Sikkim Krantikari Morcha - SKM,NDA,1
+S22,Tamil Nadu,582,Dravida Munnetra Kazhagam - DMK,I.N.D.I.A,22
+S22,Tamil Nadu,742,Indian National Congress - INC,I.N.D.I.A,9
+S22,Tamil Nadu,547,Communist Party of India  (Marxist) - CPI(M),I.N.D.I.A,2
+S22,Tamil Nadu,544,Communist Party of India - CPI,I.N.D.I.A,2
+S22,Tamil Nadu,1847,Viduthalai Chiruthaigal Katchi - VCK,I.N.D.I.A,2
+S22,Tamil Nadu,772,Indian Union Muslim League - IUML,I.N.D.I.A,1
+S22,Tamil Nadu,1046,Marumalarchi Dravida Munnetra Kazhagam - MDMK,I.N.D.I.A,1
+S29,Telangana,369,Bharatiya Janata Party - BJP,NDA,8
+S29,Telangana,742,Indian National Congress - INC,I.N.D.I.A,8
+S29,Telangana,118,All India Majlis-E-Ittehadul Muslimeen - AIMIM,Other,1
+S23,Tripura,369,Bharatiya Janata Party - BJP,NDA,2
+S24,Uttar Pradesh,1680,Samajwadi Party - SP,I.N.D.I.A,37
+S24,Uttar Pradesh,369,Bharatiya Janata Party - BJP,NDA,33
+S24,Uttar Pradesh,742,Indian National Congress - INC,I.N.D.I.A,6
+S24,Uttar Pradesh,1458,Rashtriya Lok Dal - RLD,NDA,2
+S24,Uttar Pradesh,2989,Aazad Samaj Party (Kanshi Ram) - ASPKR,Other,1
+S24,Uttar Pradesh,2070,Apna Dal (Soneylal) - ADAL,NDA,1
+S28,Uttarakhand,369,Bharatiya Janata Party - BJP,NDA,5
+S25,West Bengal,140,All India Trinamool Congress - AITC,I.N.D.I.A,29
+S25,West Bengal,369,Bharatiya Janata Party - BJP,NDA,12
+S25,West Bengal,742,Indian National Congress - INC,I.N.D.I.A,1
