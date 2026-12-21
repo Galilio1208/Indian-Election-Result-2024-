@@ -1,0 +1,544 @@
+queue_position,seat_id,state,constituency,margin,geography,close_result,method_change,uncontested,nota_above_second,runner_alias,repeated_name,priority,checks_triggered
+1,S1327,Maharashtra,Mumbai North West,48,1,1,1,0,0,0,0,1,3
+2,S188,Odisha,Jajpur,1587,1,1,1,0,0,0,0,1,3
+3,S2447,Uttar Pradesh,Hamirpur,2629,1,1,0,0,0,0,1,1,3
+4,S1119,Kerala,Attingal,684,1,1,0,0,0,0,0,1,2
+5,S206,Rajasthan,JAIPUR RURAL,1615,1,1,0,0,0,0,0,1,2
+6,S2611,Chhattisgarh,KANKER,1884,1,1,0,0,0,0,0,1,2
+7,U021,Chandigarh,Chandigarh,2504,1,1,0,0,0,0,0,1,2
+8,S2440,Uttar Pradesh,Farrukhabad,2678,1,1,0,0,0,0,0,1,2
+9,S2467,Uttar Pradesh,Bansgaon,3150,1,1,0,0,0,0,0,1,2
+10,S1910,Punjab,Firozpur,3242,1,1,0,0,0,0,0,1,2
+11,S2471,Uttar Pradesh,Salempur,3573,1,1,0,0,0,0,0,1,2
+12,S132,Maharashtra,Dhule,3831,1,1,0,0,0,0,0,1,2
+13,S2451,Uttar Pradesh,Phulpur,4332,1,1,0,0,0,0,0,1,2
+14,S2234,Tamil Nadu,VIRUDHUNAGAR,4379,1,1,0,0,0,0,0,1,2
+15,S2429,Uttar Pradesh,Dhaurahra,4449,1,1,0,0,0,0,0,1,2
+16,S2911,Telangana,Mahbubnagar,4500,1,1,0,0,0,0,0,1,2
+17,S1226,Madhya Pradesh,INDORE,1175092,1,0,0,0,1,0,0,1,2
+18,U061,Lakshadweep,Lakshadweep,2647,0,1,0,0,0,0,0,1,1
+19,S0624,Gujarat,Surat,,0,0,0,1,0,0,0,1,1
+20,S2463,Uttar Pradesh,Maharajganj,35451,1,0,0,0,0,0,1,2,2
+21,S2446,Uttar Pradesh,Jhansi,102614,1,0,0,0,0,1,0,2,2
+22,S1319,Maharashtra,Aurangabad,134650,1,0,0,0,0,0,1,2,2
+23,S2469,Uttar Pradesh,Azamgarh,161035,1,0,0,0,0,1,0,2,2
+24,S2025,Rajasthan,JHALAWAR-BARAN,370989,1,0,0,0,0,1,0,2,2
+25,S125,Madhya Pradesh,SAGAR,471222,1,0,0,0,0,1,0,2,2
+26,S2537,West Bengal,Bishnupur,5567,1,0,0,0,0,0,0,2,1
+27,U031,Dadra & Nagar Haveli and Daman & Diu,Daman & Diu,6225,1,0,0,0,0,0,0,2,1
+28,S2529,West Bengal,Arambagh,6399,1,0,0,0,0,0,0,2,1
+29,S1339,Maharashtra,Beed,6553,1,0,0,0,0,0,0,2,1
+30,S256,West Bengal,Balurghat,10386,1,0,0,0,0,0,0,2,1
+31,S2410,Uttar Pradesh,Meerut,10585,1,0,0,0,0,0,0,2,1
+32,S196,Punjab,Anandpur Sahib,10846,1,0,0,0,0,0,0,2,1
+33,S1116,Kerala,Mavelikkara,10868,1,0,0,0,0,0,0,2,1
+34,S1348,Maharashtra,Hatkanangale,13426,1,0,0,0,0,0,0,2,1
+35,S1913,Punjab,Patiala,14831,1,0,0,0,0,0,0,2,1
+36,S2415,Uttar Pradesh,Aligarh,15647,1,0,0,0,0,0,0,2,1
+37,S2424,Uttar Pradesh,Aonla,15969,1,0,0,0,0,0,0,2,1
+38,S1120,Kerala,Thiruvananthapuram,16077,1,0,0,0,0,0,0,2,1
+39,S1329,Maharashtra,Mumbai North Central,16514,1,0,0,0,0,0,0,2,1
+40,S2535,West Bengal,Purulia,17079,1,0,0,0,0,0,0,2,1
+41,S204,Rajasthan,JHUNJHUNU,18235,1,0,0,0,0,0,0,2,1
+42,S137,Maharashtra,Amravati,19731,1,0,0,0,0,0,0,2,1
+43,S119,Kerala,Alathur,20111,1,0,0,0,0,0,0,2,1
+44,S197,Punjab,Ludhiana,20942,1,0,0,0,0,0,0,2,1
+45,S2443,Uttar Pradesh,Kanpur,20968,1,0,0,0,0,0,0,2,1
+46,S2210,Tamil Nadu,DHARMAPURI,21300,1,0,0,0,0,0,0,2,1
+47,S1813,Odisha,Kandhamal,21371,1,0,0,0,0,0,0,2,1
+48,S2476,Uttar Pradesh,Chandauli,21565,1,0,0,0,0,0,0,2,1
+49,S272,Jharkhand,Dumka,22527,1,0,0,0,0,0,0,2,1
+50,U011,Andaman & Nicobar Islands,Andaman & Nicobar Islands,24396,1,0,0,0,0,0,0,2,1
+51,S243,Uttar Pradesh,Muzaffarnagar,24672,1,0,0,0,0,0,0,2,1
+52,S1013,Karnataka,Davanagere,26094,1,0,0,0,0,0,0,2,1
+53,S2534,West Bengal,Medinipur,27191,1,0,0,0,0,0,0,2,1
+54,S105,Karnataka,Gulbarga,27205,1,0,0,0,0,0,0,2,1
+55,S2431,Uttar Pradesh,Hardoi,27856,1,0,0,0,0,0,0,2,1
+56,U091,Ladakh,Ladakh,27862,1,0,0,0,0,0,0,2,1
+57,S2422,Uttar Pradesh,Etah,28052,1,0,0,0,0,0,0,2,1
+58,S249,Uttar Pradesh,Amroha,28670,1,0,0,0,0,0,0,2,1
+59,S1337,Maharashtra,Ahmednagar,28929,1,0,0,0,0,0,0,2,1
+60,S2216,Tamil Nadu,NAMAKKAL,29112,1,0,0,0,0,0,0,2,1
+61,S135,Maharashtra,Buldhana,29479,1,0,0,0,0,0,0,2,1
+62,S1328,Maharashtra,Mumbai North East,29861,1,0,0,0,0,0,0,2,1
+63,S1025,Karnataka,Bangalore central,32707,1,0,0,0,0,0,0,2,1
+64,S1345,Maharashtra,Satara,32771,1,0,0,0,0,0,0,2,1
+65,S2536,West Bengal,Bankura,32778,1,0,0,0,0,0,0,2,1
+66,S2449,Uttar Pradesh,Fatehpur,33199,1,0,0,0,0,0,0,2,1
+67,S2432,Uttar Pradesh,Misrikh,33406,1,0,0,0,0,0,0,2,1
+68,S198,Punjab,Fatehgarh Sahib,34202,1,0,0,0,0,0,0,2,1
+69,S2428,Uttar Pradesh,Kheri,34329,1,0,0,0,0,0,0,2,1
+70,S2425,Uttar Pradesh,Bareilly,34804,1,0,0,0,0,0,0,2,1
+71,S2466,Uttar Pradesh,Deoria,34842,1,0,0,0,0,0,0,2,1
+72,S2423,Uttar Pradesh,Badaun,34991,1,0,0,0,0,0,0,2,1
+73,S1818,Odisha,Bhubaneswar,35152,1,0,0,0,0,0,0,2,1
+74,S2433,Uttar Pradesh,Unnao,35818,1,0,0,0,0,0,0,2,1
+75,S2474,Uttar Pradesh,Machhlishahr,35850,1,0,0,0,0,0,0,2,1
+76,S1311,Maharashtra,Bhandara Gondiya,37380,1,0,0,0,0,0,0,2,1
+77,S244,Uttar Pradesh,Bijnor,37508,1,0,0,0,0,0,0,2,1
+78,S2479,Uttar Pradesh,Mirzapur,37810,1,0,0,0,0,0,0,2,1
+79,S296,Telangana,Medak,39139,1,0,0,0,0,0,0,2,1
+80,S251,West Bengal,Coochbehar,39250,1,0,0,0,0,0,0,2,1
+81,S192,Punjab,Amritsar,40301,1,0,0,0,0,0,0,2,1
+82,S136,Maharashtra,Akola,40626,1,0,0,0,0,0,0,2,1
+83,S1816,Odisha,Jagatsinghpur,40696,1,0,0,0,0,0,0,2,1
+84,S2024,Rajasthan,KOTA,41974,1,0,0,0,0,0,0,2,1
+85,S2014,Rajasthan,NAGAUR,42225,1,0,0,0,0,0,0,2,1
+86,S1016,Karnataka,Hassan,42649,1,0,0,0,0,0,0,2,1
+87,S2460,Uttar Pradesh,Domariyaganj,42728,1,0,0,0,0,0,0,2,1
+88,S2438,Uttar Pradesh,Sultanpur,43174,1,0,0,0,0,0,0,2,1
+89,S264,Chhattisgarh,KORBA,43283,1,0,0,0,0,0,0,2,1
+90,S2472,Uttar Pradesh,Ballia,43384,1,0,0,0,0,0,0,2,1
+91,S2419,Uttar Pradesh,Fatehpur Sikri,43405,1,0,0,0,0,0,0,2,1
+92,S1010,Karnataka,Haveri,43513,1,0,0,0,0,0,0,2,1
+93,S2478,Uttar Pradesh,Bhadohi,44072,1,0,0,0,0,0,0,2,1
+94,S195,Punjab,Hoshiarpur,44111,1,0,0,0,0,0,0,2,1
+95,S2444,Uttar Pradesh,Akbarpur,44345,1,0,0,0,0,0,0,2,1
+96,S266,Chhattisgarh,RAJNANDGAON,44411,1,0,0,0,0,0,0,2,1
+97,S295,Telangana,Zahirabad,46188,1,0,0,0,0,0,0,2,1
+98,S2459,Uttar Pradesh,Gonda,46224,1,0,0,0,0,0,0,2,1
+99,S108,Karnataka,Koppal,46357,1,0,0,0,0,0,0,2,1
+100,S2531,West Bengal,Kanthi,47764,1,0,0,0,0,0,0,2,1
+101,S1346,Maharashtra,Ratnagiri- Sindhudurg,47858,1,0,0,0,0,0,0,2,1
+102,S1018,Karnataka,Chitradurga,48121,1,0,0,0,0,0,0,2,1
+103,S208,Rajasthan,ALWAR,48282,1,0,0,0,0,0,0,2,1
+104,S1911,Punjab,Bathinda,49656,1,0,0,0,0,0,0,2,1
+105,S298,Telangana,Secunderabad,49944,1,0,0,0,0,0,0,2,1
+106,S1338,Maharashtra,Shirdi,50529,1,0,0,0,0,0,0,2,1
+107,S171,Nagaland,Nagaland,50984,1,0,0,0,0,0,0,2,1
+108,S209,Rajasthan,BHARATPUR,51983,1,0,0,0,0,0,0,2,1
+109,S121,Madhya Pradesh,MORENA,52530,1,0,0,0,0,0,0,2,1
+110,S1331,Maharashtra,Mumbai South,52673,1,0,0,0,0,0,0,2,1
+111,S1330,Maharashtra,Mumbai South Central,53384,1,0,0,0,0,0,0,2,1
+112,S2214,Tamil Nadu,KALLAKURICHI,53784,1,0,0,0,0,0,0,2,1
+113,S2445,Uttar Pradesh,Jalaun,53898,1,0,0,0,0,0,0,2,1
+114,S2454,Uttar Pradesh,Faizabad,54567,1,0,0,0,0,0,0,2,1
+115,S2610,Chhattisgarh,BASTAR,55245,1,0,0,0,0,0,0,2,1
+116,S2427,Uttar Pradesh,Shahjahanpur,55379,1,0,0,0,0,0,0,2,1
+117,S202,Rajasthan,BIKANER,55711,1,0,0,0,0,0,0,2,1
+118,S2512,West Bengal,Krishnanagar,56705,1,0,0,0,0,0,0,2,1
+119,S1814,Odisha,Cuttack,57077,1,0,0,0,0,0,0,2,1
+120,U032,Dadra & Nagar Haveli and Daman & Diu,Dadar & Nagar Haveli,57584,1,0,0,0,0,0,0,2,1
+121,S2441,Uttar Pradesh,Etawah,58419,1,0,0,0,0,0,0,2,1
+122,S2452,Uttar Pradesh,Allahabad,58795,1,0,0,0,0,0,0,2,1
+123,S1316,Maharashtra,Nanded,59442,1,0,0,0,0,0,0,2,1
+124,S2540,West Bengal,Asansol,59564,1,0,0,0,0,0,0,2,1
+125,S263,Chhattisgarh,JANJGIR-CHAMPA,60000,1,0,0,0,0,0,0,2,1
+126,S1341,Maharashtra,Latur,61881,1,0,0,0,0,0,0,2,1
+127,S1115,Kerala,Alappuzha,63513,1,0,0,0,0,0,0,2,1
+128,S1111,Kerala,Chalakudy,63754,1,0,0,0,0,0,0,2,1
+129,S2456,Uttar Pradesh,Baharaich,64227,1,0,0,0,0,0,0,2,1
+130,S2515,West Bengal,Barrackpur,64438,1,0,0,0,0,0,0,2,1
+131,S241,Uttar Pradesh,Saharanpur,64542,1,0,0,0,0,0,0,2,1
+132,S261,Chhattisgarh,SURGUJA,64822,1,0,0,0,0,0,0,2,1
+133,S122,Madhya Pradesh,BHIND,64840,1,0,0,0,0,0,0,2,1
+134,S2012,Rajasthan,TONK-SAWAI MADHOPUR,64949,1,0,0,0,0,0,0,2,1
+135,S1117,Kerala,Pathanamthitta,66119,1,0,0,0,0,0,0,2,1
+136,S1323,Maharashtra,Bhiwandi,66121,1,0,0,0,0,0,0,2,1
+137,S2439,Uttar Pradesh,Pratapgarh,66206,1,0,0,0,0,0,0,2,1
+138,S1815,Odisha,Kendrapara,66536,1,0,0,0,0,0,0,2,1
+139,S255,West Bengal,Raiganj,68197,1,0,0,0,0,0,0,2,1
+140,S161,Mizoram,MIZORAM,68288,1,0,0,0,0,0,0,2,1
+141,S103,Karnataka,Bagalkot,68399,1,0,0,0,0,0,0,2,1
+142,S242,Uttar Pradesh,Kairana,69116,1,0,0,0,0,0,0,2,1
+143,S199,Punjab,Faridkot,70053,1,0,0,0,0,0,0,2,1
+144,S123,Madhya Pradesh,GWALIOR,70210,1,0,0,0,0,0,0,2,1
+145,S2434,Uttar Pradesh,Mohanlalganj,70292,1,0,0,0,0,0,0,2,1
+146,S2215,Tamil Nadu,SALEM,70357,1,0,0,0,0,0,0,2,1
+147,S2516,West Bengal,Dum dum,70660,1,0,0,0,0,0,0,2,1
+148,S2213,Tamil Nadu,VILUPPURAM,70703,1,0,0,0,0,0,0,2,1
+149,S2448,Uttar Pradesh,Banda,71210,1,0,0,0,0,0,0,2,1
+150,S1028,Karnataka,Kolar,71388,1,0,0,0,0,0,0,2,1
+151,S203,Rajasthan,CHURU,72737,1,0,0,0,0,0,0,2,1
+152,S205,Rajasthan,SIKAR,72896,1,0,0,0,0,0,0,2,1
+153,S2514,West Bengal,Bangaon,73693,1,0,0,0,0,0,0,2,1
+154,S1342,Maharashtra,Solapur,74197,1,0,0,0,0,0,0,2,1
+155,S1110,Kerala,Thrissur,74686,1,0,0,0,0,0,0,2,1
+156,S118,Kerala,Palakkad,75283,1,0,0,0,0,0,0,2,1
+157,S252,West Bengal,Alipurduars,75447,1,0,0,0,0,0,0,2,1
+158,S189,Odisha,Dhenkanal,76567,1,0,0,0,0,0,0,2,1
+159,S2458,Uttar Pradesh,Shrawasti,76673,1,0,0,0,0,0,0,2,1
+160,S139,Maharashtra,Ramtek,76768,1,0,0,0,0,0,0,2,1
+161,S2528,West Bengal,Hooghly,76853,1,0,0,0,0,0,0,2,1
+162,S104,Karnataka,Bijapur,77229,1,0,0,0,0,0,0,2,1
+163,S257,West Bengal,Maldaha Uttar,77708,1,0,0,0,0,0,0,2,1
+164,S2530,West Bengal,Tamluk,77733,1,0,0,0,0,0,0,2,1
+165,U054,Delhi,New Delhi,78370,1,0,0,0,0,0,0,2,1
+166,S0437,Bihar,Aurangabad,79111,0,0,0,0,0,0,1,2,1
+167,S106,Karnataka,Raichur,79781,1,0,0,0,0,0,0,2,1
+168,S211,Sikkim,Sikkim,80830,1,0,0,0,0,0,0,2,1
+169,S276,Jharkhand,Giridih,80880,1,0,0,0,0,0,0,2,1
+170,S138,Maharashtra,Wardha,81648,1,0,0,0,0,0,0,2,1
+171,S2465,Uttar Pradesh,Kushi Nagar,81790,1,0,0,0,0,0,0,2,1
+172,S1332,Maharashtra,Raigad,82784,1,0,0,0,0,0,0,2,1
+173,S191,Punjab,Gurdaspur,82861,1,0,0,0,0,0,0,2,1
+174,S129,Madhya Pradesh,SATNA,84949,1,0,0,0,0,0,0,2,1
+175,S2510,West Bengal,Baharampur,85022,1,0,0,0,0,0,0,2,1
+176,S142,Manipur,Outer Manipur,85418,1,0,0,0,0,0,0,2,1
+177,S253,West Bengal,Jalpaiguri,86693,1,0,0,0,0,0,0,2,1
+178,S1114,Kerala,Kottayam,87266,1,0,0,0,0,0,0,2,1
+179,S247,Uttar Pradesh,Rampur,87434,1,0,0,0,0,0,0,2,1
+180,S1812,Odisha,Nabarangpur,87536,1,0,0,0,0,0,0,2,1
+181,S201,Rajasthan,GANGANAGAR,88153,1,0,0,0,0,0,0,2,1
+182,S2420,Uttar Pradesh,Firozabad,89312,1,0,0,0,0,0,0,2,1
+183,U051,Delhi,Chandni Chowk,89325,1,0,0,0,0,0,0,2,1
+184,S2430,Uttar Pradesh,Sitapur,89641,1,0,0,0,0,0,0,2,1
+185,S291,Telangana,Adilabad,90652,1,0,0,0,0,0,0,2,1
+186,S101,Karnataka,Chikkodi,90834,1,0,0,0,0,0,0,2,1
+187,S187,Odisha,Bhadrak,91544,1,0,0,0,0,0,0,2,1
+188,S2462,Uttar Pradesh,Sant Kabir Nagar,92170,1,0,0,0,0,0,0,2,1
+189,S2524,West Bengal,Kolkata Uttar,92560,1,0,0,0,0,0,0,2,1
+190,U053,Delhi,East Delhi,93663,1,0,0,0,0,0,0,2,1
+191,S2912,Telangana,Nagarkurnool,94414,1,0,0,0,0,0,0,2,1
+192,S1314,Maharashtra,Yavatmal- Washim,94473,1,0,0,0,0,0,0,2,1
+193,S1333,Maharashtra,Maval,96615,1,0,0,0,0,0,0,2,1
+194,S184,Odisha,Keonjhar,97042,1,0,0,0,0,0,0,2,1
+195,S1011,Karnataka,Dharwad,97324,1,0,0,0,0,0,0,2,1
+196,S2010,Rajasthan,KARAULI-DHOLPUR,98945,1,0,0,0,0,0,0,2,1
+197,S109,Karnataka,Bellary,98992,1,0,0,0,0,0,0,2,1
+198,S2473,Uttar Pradesh,Jaunpur,99335,1,0,0,0,0,0,0,2,1
+199,S1819,Odisha,Aska,99974,1,0,0,0,0,0,0,2,1
+200,S1344,Maharashtra,Sangli,100053,1,0,0,0,0,0,0,2,1
+201,S111,Kerala,Kasaragod,100649,1,0,0,0,0,0,0,2,1
+202,S2461,Uttar Pradesh,Basti,100994,1,0,0,0,0,0,0,2,1
+203,S273,Jharkhand,Godda,101813,1,0,0,0,0,0,0,2,1
+204,S0419,Bihar,Maharajganj,102651,0,0,0,0,0,0,1,2,1
+205,S2464,Uttar Pradesh,Gorakhpur,103526,1,0,0,0,0,0,0,2,1
+206,S2227,Tamil Nadu,CHIDAMBARAM,103554,1,0,0,0,0,0,0,2,1
+207,S1214,Madhya Pradesh,MANDLA,103846,1,0,0,0,0,0,0,2,1
+208,S2450,Uttar Pradesh,Kaushambi,103944,1,0,0,0,0,0,0,2,1
+209,S1817,Odisha,Puri,104709,1,0,0,0,0,0,0,2,1
+210,S246,Uttar Pradesh,Moradabad,105762,1,0,0,0,0,0,0,2,1
+211,S1315,Maharashtra,Hingoli,108602,1,0,0,0,0,0,0,2,1
+212,S112,Kerala,Kannur,108982,1,0,0,0,0,0,0,2,1
+213,S294,Telangana,Nizamabad,109241,1,0,0,0,0,0,0,2,1
+214,S141,Manipur,Inner Manipur,109801,1,0,0,0,0,0,0,2,1
+215,S1318,Maharashtra,Jalna,109958,1,0,0,0,0,0,0,2,1
+216,S1320,Maharashtra,Dindori,113199,1,0,0,0,0,0,0,2,1
+217,S1216,Madhya Pradesh,CHHINDWARA,113618,1,0,0,0,0,0,0,2,1
+218,S2517,West Bengal,Barasat,114189,1,0,0,0,0,0,0,2,1
+219,S113,Kerala,Vadakara,114506,1,0,0,0,0,0,0,2,1
+220,S2468,Uttar Pradesh,Lalganj,115023,1,0,0,0,0,0,0,2,1
+221,S2016,Rajasthan,JODHPUR,115677,1,0,0,0,0,0,0,2,1
+222,S259,West Bengal,Jangipur,116637,1,0,0,0,0,0,0,2,1
+223,S2220,Tamil Nadu,COIMBATORE,118068,1,0,0,0,0,0,0,2,1
+224,S2017,Rajasthan,BARMER,118176,1,0,0,0,0,0,0,2,1
+225,S183,Odisha,Sambalpur,119836,1,0,0,0,0,0,0,2,1
+226,S278,Jharkhand,Ranchi,120512,1,0,0,0,0,0,0,2,1
+227,S1343,Maharashtra,Madha,120837,1,0,0,0,0,0,0,2,1
+228,S248,Uttar Pradesh,Sambhal,121494,1,0,0,0,0,0,0,2,1
+229,S1334,Maharashtra,Pune,123038,1,0,0,0,0,0,0,2,1
+230,U057,Delhi,South Delhi,124333,1,0,0,0,0,0,0,2,1
+231,U084,Jammu and Kashmir,UDHAMPUR,124373,1,0,0,0,0,0,0,2,1
+232,S2475,Uttar Pradesh,Ghazipur,124861,1,0,0,0,0,0,0,2,1
+233,S2218,Tamil Nadu,TIRUPPUR,125928,1,0,0,0,0,0,0,2,1
+234,S258,West Bengal,Maldaha Dakshin,128368,1,0,0,0,0,0,0,2,1
+235,S107,Karnataka,Bidar,128875,1,0,0,0,0,0,0,2,1
+236,S2480,Uttar Pradesh,Robertsganj,129234,1,0,0,0,0,0,0,2,1
+237,S292,Telangana,Peddapalle,131364,1,0,0,0,0,0,0,2,1
+238,S1810,Odisha,Bolangir,132664,1,0,0,0,0,0,0,2,1
+239,S1113,Kerala,Idukki,133727,1,0,0,0,0,0,0,2,1
+240,S1811,Odisha,Kalahandi,133813,1,0,0,0,0,0,0,2,1
+241,S1317,Maharashtra,Parbhani,134061,1,0,0,0,0,0,0,2,1
+242,S1227,Madhya Pradesh,KHARGONE,135018,1,0,0,0,0,0,0,2,1
+243,S2435,Uttar Pradesh,Lucknow,135159,1,0,0,0,0,0,0,2,1
+244,U085,Jammu and Kashmir,JAMMU,135498,1,0,0,0,0,0,0,2,1
+245,S2455,Uttar Pradesh,Ambedkar Nagar,137247,1,0,0,0,0,0,0,2,1
+246,S1310,Maharashtra,Nagpur,137603,1,0,0,0,0,0,0,2,1
+247,S2539,West Bengal,Bardhaman-Durgapur,137981,1,0,0,0,0,0,0,2,1
+248,U052,Delhi,North-East Delhi,138778,1,0,0,0,0,0,0,2,1
+249,S182,Odisha,Sundargarh,138808,1,0,0,0,0,0,0,2,1
+250,S2712,Jharkhand,Lohardaga,139138,1,0,0,0,0,0,0,2,1
+251,S1021,Karnataka,Mysore,139262,1,0,0,0,0,0,0,2,1
+252,S1336,Maharashtra,Shirur,140951,1,0,0,0,0,0,0,2,1
+253,S1312,Maharashtra,Gadchiroli - Chimur,141696,1,0,0,0,0,0,0,2,1
+254,S269,Chhattisgarh,MAHASAMUND,145456,1,0,0,0,0,0,0,2,1
+255,S1220,Madhya Pradesh,RAJGARH,146089,1,0,0,0,0,0,0,2,1
+256,S115,Kerala,Kozhikode,146176,1,0,0,0,0,0,0,2,1
+257,S186,Odisha,Balasore,147156,1,0,0,0,0,0,0,2,1
+258,S1821,Odisha,Koraput,147744,1,0,0,0,0,0,0,2,1
+259,S2457,Uttar Pradesh,Kaiserganj,148843,1,0,0,0,0,0,0,2,1
+260,S1017,Karnataka,Dakshina Kannada,149208,1,0,0,0,0,0,0,2,1
+261,S2711,Jharkhand,Khunti,149675,1,0,0,0,0,0,0,2,1
+262,S1118,Kerala,Kollam,150302,1,0,0,0,0,0,0,2,1
+263,S245,Uttar Pradesh,Nagina,151473,1,0,0,0,0,0,0,2,1
+264,S2477,Uttar Pradesh,Varanasi,152513,1,0,0,0,0,0,0,2,1
+265,S1347,Maharashtra,Kolhapur,154964,1,0,0,0,0,0,0,2,1
+266,S152,Meghalaya,Tura,155241,1,0,0,0,0,0,0,2,1
+267,S1335,Maharashtra,Baramati,158333,1,0,0,0,0,0,0,2,1
+268,S131,Maharashtra,Nandurbar,159120,1,0,0,0,0,0,0,2,1
+269,S2411,Uttar Pradesh,Baghpat,159459,1,0,0,0,0,0,0,2,1
+270,S2538,West Bengal,Bardhaman Purba,160572,1,0,0,0,0,0,0,2,1
+271,S1321,Maharashtra,Nashik,162001,1,0,0,0,0,0,0,2,1
+272,S2470,Uttar Pradesh,Ghosi,162943,1,0,0,0,0,0,0,2,1
+273,S1027,Karnataka,Chikkballapur,163460,1,0,0,0,0,0,0,2,1
+274,S282,Uttarakhand,Garhwal,163503,1,0,0,0,0,0,0,2,1
+275,S285,Uttarakhand,Haridwar,164056,1,0,0,0,0,0,0,2,1
+276,S2511,West Bengal,Murshidabad,164215,1,0,0,0,0,0,0,2,1
+277,S265,Chhattisgarh,BILASPUR,164558,1,0,0,0,0,0,0,2,1
+278,S2426,Uttar Pradesh,Pilibhit,164935,1,0,0,0,0,0,0,2,1
+279,S1820,Odisha,Berhampur,165476,1,0,0,0,0,0,0,2,1
+280,S2238,Tamil Nadu,TIRUNELVELI,165620,1,0,0,0,0,0,0,2,1
+281,S2235,Tamil Nadu,RAMANATHAPURAM,166782,1,0,0,0,0,0,0,2,1
+282,S2223,Tamil Nadu,KARUR,166816,1,0,0,0,0,0,0,2,1
+283,S2437,Uttar Pradesh,Amethi,167196,1,0,0,0,0,0,0,2,1
+284,S2710,Jharkhand,Singhbhum,168402,1,0,0,0,0,0,0,2,1
+285,S2525,West Bengal,Howrah,169442,1,0,0,0,0,0,0,2,1
+286,S2442,Uttar Pradesh,Kannauj,170922,1,0,0,0,0,0,0,2,1
+287,S1912,Punjab,Sangrur,172560,1,0,0,0,0,0,0,2,1
+288,S2910,Telangana,Chevella,172897,1,0,0,0,0,0,0,2,1
+289,S2533,West Bengal,Jhargram,174048,1,0,0,0,0,0,0,2,1
+290,S1215,Madhya Pradesh,BALAGHAT,174512,1,0,0,0,0,0,0,2,1
+291,S2527,West Bengal,Srerampur,174830,1,0,0,0,0,0,0,2,1
+292,S1019,Karnataka,Tumkur,175594,1,0,0,0,0,0,0,2,1
+293,S194,Punjab,Jalandhar,175993,1,0,0,0,0,0,0,2,1
+294,S271,Jharkhand,Rajmahal,178264,1,0,0,0,0,0,0,2,1
+295,S102,Karnataka,Belgaum,178437,1,0,0,0,0,0,0,2,1
+296,S254,West Bengal,Darjeeling,178525,1,0,0,0,0,0,0,2,1
+297,S2239,Tamil Nadu,KANNIYAKUMARI,179907,1,0,0,0,0,0,0,2,1
+298,S083,Himachal Pradesh,HAMIRPUR,182357,0,0,0,0,0,0,1,2,1
+299,S2532,West Bengal,Ghatal,182868,1,0,0,0,0,0,0,2,1
+300,S1322,Maharashtra,Palghar,183306,1,0,0,0,0,0,0,2,1
+301,S2226,Tamil Nadu,CUDDALORE,185896,1,0,0,0,0,0,0,2,1
+302,S2513,West Bengal,Ranaghat,186899,1,0,0,0,0,0,0,2,1
+303,S2523,West Bengal,Kolkata Dakshin,187231,1,0,0,0,0,0,0,2,1
+304,U082,Jammu and Kashmir,SRINAGAR,188416,1,0,0,0,0,0,0,2,1
+305,S1022,Karnataka,Chamarajanagar,188706,1,0,0,0,0,0,0,2,1
+306,S229,Tamil Nadu,KRISHNAGIRI,192486,1,0,0,0,0,0,0,2,1
+307,S1210,Madhya Pradesh,REWA,193374,1,0,0,0,0,0,0,2,1
+308,S2237,Tamil Nadu,TENKASI,196199,1,0,0,0,0,0,0,2,1
+309,S193,Punjab,Khadoor Sahib,197120,1,0,0,0,0,0,0,2,1
+310,S2542,West Bengal,Birbhum,197650,1,0,0,0,0,0,0,2,1
+311,U056,Delhi,West Delhi,199013,1,0,0,0,0,0,0,2,1
+312,S2520,West Bengal,Mathurapur,201057,1,0,0,0,0,0,0,2,1
+313,S2018,Rajasthan,JALORE,201543,1,0,0,0,0,0,0,2,1
+314,U081,Jammu and Kashmir,BARAMULLA,204142,1,0,0,0,0,0,0,2,1
+315,S2231,Tamil Nadu,SIVAGANGA,205664,1,0,0,0,0,0,0,2,1
+316,S1211,Madhya Pradesh,SIDHI,206416,1,0,0,0,0,0,0,2,1
+317,S1224,Madhya Pradesh,RATLAM,207232,1,0,0,0,0,0,0,2,1
+318,S2212,Tamil Nadu,ARANI,208766,1,0,0,0,0,0,0,2,1
+319,S2229,Tamil Nadu,NAGAPATTINAM,208957,1,0,0,0,0,0,0,2,1
+320,S1324,Maharashtra,Kalyan,209144,1,0,0,0,0,0,0,2,1
+321,S2232,Tamil Nadu,MADURAI,209409,1,0,0,0,0,0,0,2,1
+322,S228,Tamil Nadu,VELLORE,215702,1,0,0,0,0,0,0,2,1
+323,S2453,Uttar Pradesh,Barabanki,215704,1,0,0,0,0,0,0,2,1
+324,S1325,Maharashtra,Thane,217011,1,0,0,0,0,0,0,2,1
+325,S1225,Madhya Pradesh,DHAR,218665,1,0,0,0,0,0,0,2,1
+326,S2526,West Bengal,Uluberia,218673,1,0,0,0,0,0,0,2,1
+327,S185,Odisha,Mayurbhanj,219334,1,0,0,0,0,0,0,2,1
+328,S2915,Telangana,Warangal,220339,1,0,0,0,0,0,0,2,1
+329,S274,Jharkhand,Chatra,220959,1,0,0,0,0,0,0,2,1
+330,S226,Tamil Nadu,KANCHEEPURAM,221473,1,0,0,0,0,0,0,2,1
+331,S2421,Uttar Pradesh,Mainpuri,221639,1,0,0,0,0,0,0,2,1
+332,S2914,Telangana,Bhongir,222170,1,0,0,0,0,0,0,2,1
+333,S293,Telangana,Karimnagar,225209,1,0,0,0,0,0,0,2,1
+334,S223,Tamil Nadu,CHENNAI SOUTH,225945,1,0,0,0,0,0,0,2,1
+335,S2211,Tamil Nadu,TIRUVANNAMALAI,233931,1,0,0,0,0,0,0,2,1
+336,S283,Uttarakhand,Almora,234097,1,0,0,0,0,0,0,2,1
+337,S117,Kerala,Ponnani,235760,1,0,0,0,0,0,0,2,1
+338,S2217,Tamil Nadu,ERODE,236566,1,0,0,0,0,0,0,2,1
+339,S2011,Rajasthan,DAUSA,237340,1,0,0,0,0,0,0,2,1
+340,S262,Chhattisgarh,RAIGARH,240391,1,0,0,0,0,0,0,2,1
+341,S2219,Tamil Nadu,NILGIRIS,240585,1,0,0,0,0,0,0,2,1
+342,S1014,Karnataka,Shimoga,243715,1,0,0,0,0,0,0,2,1
+343,S224,Tamil Nadu,CHENNAI CENTRAL,244689,1,0,0,0,0,0,0,2,1
+344,S2015,Rajasthan,PALI,245351,1,0,0,0,0,0,0,2,1
+345,S2020,Rajasthan,BANSWARA,247054,1,0,0,0,0,0,0,2,1
+346,S2416,Uttar Pradesh,Hathras,247318,1,0,0,0,0,0,0,2,1
+347,S1112,Kerala,Ernakulam,250385,1,0,0,0,0,0,0,2,1
+348,S133,Maharashtra,Jalgaon,251594,1,0,0,0,0,0,0,2,1
+349,S181,Odisha,Bargarh,251667,1,0,0,0,0,0,0,2,1
+350,S2221,Tamil Nadu,POLLACHI,252042,1,0,0,0,0,0,0,2,1
+351,S2522,West Bengal,Jadavpur,258201,1,0,0,0,0,0,0,2,1
+352,S1015,Karnataka,Udupi Chikmagalur,259175,1,0,0,0,0,0,0,2,1
+353,S1024,Karnataka,Bangalore North,259476,1,0,0,0,0,0,0,2,1
+354,S279,Jharkhand,Jamshedpur,259782,1,0,0,0,0,0,0,2,1
+355,S1313,Maharashtra,Chandrapur,260406,1,0,0,0,0,0,0,2,1
+356,S2019,Rajasthan,UDAIPUR,261608,1,0,0,0,0,0,0,2,1
+357,S1023,Karnataka,Bangalore Rural,269647,1,0,0,0,0,0,0,2,1
+358,S1228,Madhya Pradesh,KHANDWA,269971,1,0,0,0,0,0,0,2,1
+359,S2228,Tamil Nadu,MAYILADUTHURAI,271183,1,0,0,0,0,0,0,2,1
+360,S2418,Uttar Pradesh,Agra,271294,1,0,0,0,0,0,0,2,1
+361,S134,Maharashtra,Raver,272183,1,0,0,0,0,0,0,2,1
+362,S281,Uttarakhand,Tehri Garhwal,272493,1,0,0,0,0,0,0,2,1
+363,S2414,Uttar Pradesh,Bulandshahr,275134,1,0,0,0,0,0,0,2,1
+364,S2714,Jharkhand,Hazaribagh,276686,1,0,0,0,0,0,0,2,1
+365,S1026,Karnataka,Bangalore South,277083,1,0,0,0,0,0,0,2,1
+366,S2233,Tamil Nadu,THENI,278825,1,0,0,0,0,0,0,2,1
+367,U083,Jammu and Kashmir,ANANTNAG-RAJOURI,281794,1,0,0,0,0,0,0,2,1
+368,S1020,Karnataka,Mandya,284620,1,0,0,0,0,0,0,2,1
+369,S2713,Jharkhand,Palamau,288807,1,0,0,0,0,0,0,2,1
+370,U055,Delhi,North-West Delhi,290849,1,0,0,0,0,0,0,2,1
+371,S2417,Uttar Pradesh,Mathura,293407,1,0,0,0,0,0,0,2,1
+372,S116,Kerala,Malappuram,300118,1,0,0,0,0,0,0,2,1
+373,S227,Tamil Nadu,ARAKKONAM,306559,1,0,0,0,0,0,0,2,1
+374,S2224,Tamil Nadu,TIRUCHIRAPPALLI,313094,1,0,0,0,0,0,0,2,1
+375,S2230,Tamil Nadu,THANJAVUR,319583,1,0,0,0,0,0,0,2,1
+376,S2541,West Bengal,Bolpur,327253,1,0,0,0,0,0,0,2,1
+377,S1340,Maharashtra,Osmanabad,329846,1,0,0,0,0,0,0,2,1
+378,S2013,Rajasthan,AJMER,329991,1,0,0,0,0,0,0,2,1
+379,S277,Jharkhand,Dhanbad,331583,1,0,0,0,0,0,0,2,1
+380,S207,Rajasthan,JAIPUR,331767,1,0,0,0,0,0,0,2,1
+381,S2518,West Bengal,Basirhat,333547,1,0,0,0,0,0,0,2,1
+382,S284,Uttarakhand,Nainital-Udhamsingh Nagar,334548,1,0,0,0,0,0,0,2,1
+383,S2412,Uttar Pradesh,Ghaziabad,336965,1,0,0,0,0,0,0,2,1
+384,S1012,Karnataka,Uttara Kannada,337428,1,0,0,0,0,0,0,2,1
+385,S299,Telangana,Hyderabad,338087,1,0,0,0,0,0,0,2,1
+386,S222,Tamil Nadu,CHENNAI NORTH,339222,1,0,0,0,0,0,0,2,1
+387,S2916,Telangana,Mahabubabad,349165,1,0,0,0,0,0,0,2,1
+388,S2023,Rajasthan,BHILWARA,354606,1,0,0,0,0,0,0,2,1
+389,S1326,Maharashtra,Mumbai North,357608,1,0,0,0,0,0,0,2,1
+390,S114,Kerala,Wayanad,364422,1,0,0,0,0,0,0,2,1
+391,S151,Meghalaya,Shillong,371910,1,0,0,0,0,0,0,2,1
+392,S1222,Madhya Pradesh,UJJAIN,375860,1,0,0,0,0,0,0,2,1
+393,S275,Jharkhand,Kodarma,377014,1,0,0,0,0,0,0,2,1
+394,S1229,Madhya Pradesh,BETUL,379761,1,0,0,0,0,0,0,2,1
+395,S2225,Tamil Nadu,PERAMBALUR,389107,1,0,0,0,0,0,0,2,1
+396,S2021,Rajasthan,CHITTORGARH,389877,1,0,0,0,0,0,0,2,1
+397,S2436,Uttar Pradesh,Rae Bareli,390030,1,0,0,0,0,0,0,2,1
+398,S297,Telangana,Malkajgiri,391475,1,0,0,0,0,0,0,2,1
+399,S2022,Rajasthan,RAJSAMAND,392223,1,0,0,0,0,0,0,2,1
+400,S2236,Tamil Nadu,THOOTHUKKUDI,392738,1,0,0,0,0,0,0,2,1
+401,S1212,Madhya Pradesh,SHAHDOL,397340,1,0,0,0,0,0,0,2,1
+402,S126,Madhya Pradesh,TIKAMGARH,403312,1,0,0,0,0,0,0,2,1
+403,S127,Madhya Pradesh,DAMOH,406426,1,0,0,0,0,0,0,2,1
+404,S1221,Madhya Pradesh,DEWAS,425225,1,0,0,0,0,0,0,2,1
+405,S1217,Madhya Pradesh,HOSHANGABAD,431696,1,0,0,0,0,0,0,2,1
+406,S267,Chhattisgarh,DURG,438226,1,0,0,0,0,0,0,2,1
+407,S2222,Tamil Nadu,DINDIGUL,443821,1,0,0,0,0,0,0,2,1
+408,S2917,Telangana,Khammam,467847,1,0,0,0,0,0,0,2,1
+409,S2519,West Bengal,Joynagar,470219,1,0,0,0,0,0,0,2,1
+410,S1213,Madhya Pradesh,JABALPUR,486674,1,0,0,0,0,0,0,2,1
+411,S232,Tripura,Tripura East,486819,1,0,0,0,0,0,0,2,1
+412,S225,Tamil Nadu,SRIPERUMBUDUR,487029,1,0,0,0,0,0,0,2,1
+413,S1223,Madhya Pradesh,MANDSOUR,500655,1,0,0,0,0,0,0,2,1
+414,S1219,Madhya Pradesh,BHOPAL,501499,1,0,0,0,0,0,0,2,1
+415,S124,Madhya Pradesh,GUNA,540929,1,0,0,0,0,0,0,2,1
+416,S128,Madhya Pradesh,KHAJURAHO,541229,1,0,0,0,0,0,0,2,1
+417,S2413,Uttar Pradesh,Gautam Buddha Nagar,559472,1,0,0,0,0,0,0,2,1
+418,S2913,Telangana,Nalgonda,559905,1,0,0,0,0,0,0,2,1
+419,S221,Tamil Nadu,TIRUVALLUR,572155,1,0,0,0,0,0,0,2,1
+420,S268,Chhattisgarh,RAIPUR,575285,1,0,0,0,0,0,0,2,1
+421,S231,Tripura,Tripura West,611578,1,0,0,0,0,0,0,2,1
+422,S2521,West Bengal,Diamond harbour,710930,1,0,0,0,0,0,0,2,1
+423,S1218,Madhya Pradesh,VIDISHA,821408,1,0,0,0,0,0,0,2,1
+424,S052,Goa,South Goa,13535,0,0,0,0,0,0,0,3,0
+425,S0420,Bihar,Saran,13661,0,0,0,0,0,0,0,3,0
+426,S0123,Andhra Pradesh,Thirupathi(SC),14569,0,0,0,0,0,0,0,3,0
+427,S037,Assam,Karimganj,18360,0,0,0,0,0,0,0,3,0
+428,S0434,Bihar,Sasaram,19157,0,0,0,0,0,0,0,3,0
+429,S049,Bihar,Araria,20094,0,0,0,0,0,0,0,3,0
+430,S076,Haryana,SONIPAT,21816,0,0,0,0,0,0,0,3,0
+431,S0412,Bihar,Purnia,23847,0,0,0,0,0,0,0,3,0
+432,S072,Haryana,KURUKSHETRA,29021,0,0,0,0,0,0,0,3,0
+433,S044,Bihar,Sheohar,29143,0,0,0,0,0,0,0,3,0
+434,S0433,Bihar,Buxar,30091,0,0,0,0,0,0,0,3,0
+435,S062,Gujarat,Banaskantha,30406,0,0,0,0,0,0,0,3,0
+436,S022,Arunachal Pradesh,Arunachal East,30421,0,0,0,0,0,0,0,3,0
+437,S063,Gujarat,Patan,31876,0,0,0,0,0,0,0,3,0
+438,S078,Haryana,BHIWANI-MAHENDRAGARH,41510,0,0,0,0,0,0,0,3,0
+439,S071,Haryana,AMBALA,49036,0,0,0,0,0,0,0,3,0
+440,S0411,Bihar,Katihar,49863,0,0,0,0,0,0,0,3,0
+441,S0116,Andhra Pradesh,Ongole,50199,0,0,0,0,0,0,0,3,0
+442,S011,Andhra Pradesh,Araku (ST),50580,0,0,0,0,0,0,0,3,0
+443,S045,Bihar,Sitamarhi,51356,0,0,0,0,0,0,0,3,0
+444,S031,Assam,Kokrajhar,51583,0,0,0,0,0,0,0,3,0
+445,S0410,Bihar,Kishanganj,59692,0,0,0,0,0,0,0,3,0
+446,S0432,Bihar,Arrah,59808,0,0,0,0,0,0,0,3,0
+447,S0422,Bihar,Ujiarpur,60102,0,0,0,0,0,0,0,3,0
+448,S0121,Andhra Pradesh,Kadapa,62695,0,0,0,0,0,0,0,3,0
+449,S074,Haryana,HISAR,63381,0,0,0,0,0,0,0,3,0
+450,S0439,Bihar,Nawada,67670,0,0,0,0,0,0,0,3,0
+451,S082,Himachal Pradesh,MANDI,74755,0,0,0,0,0,0,0,3,0
+452,S079,Haryana,GURGAON,75079,0,0,0,0,0,0,0,3,0
+453,S0124,Andhra Pradesh,Rajampet,76071,0,0,0,0,0,0,0,3,0
+454,S0428,Bihar,Munger,80870,0,0,0,0,0,0,0,3,0
+455,S0424,Bihar,Begusarai,81480,0,0,0,0,0,0,0,3,0
+456,S0431,Bihar,Patliputra,85174,0,0,0,0,0,0,0,3,0
+457,S0622,Gujarat,Bharuch,85696,0,0,0,0,0,0,0,3,0
+458,S043,Bihar,Purvi Champaran,88287,0,0,0,0,0,0,0,3,0
+459,S0416,Bihar,Vaishali,89634,0,0,0,0,0,0,0,3,0
+460,S0616,Gujarat,Anand,89939,0,0,0,0,0,0,0,3,0
+461,S084,Himachal Pradesh,SHIMLA,91451,0,0,0,0,0,0,0,3,0
+462,S0418,Bihar,Siwan,92857,0,0,0,0,0,0,0,3,0
+463,S041,Bihar,Valmiki Nagar,98675,0,0,0,0,0,0,0,3,0
+464,S021,Arunachal Pradesh,Arunachal West,100738,0,0,0,0,0,0,0,3,0
+465,S0438,Bihar,Gaya,101812,0,0,0,0,0,0,0,3,0
+466,S0427,Bihar,Banka,103844,0,0,0,0,0,0,0,3,0
+467,S0426,Bihar,Bhagalpur,104868,0,0,0,0,0,0,0,3,0
+468,S0435,Bihar,Karakat,105858,0,0,0,0,0,0,0,3,0
+469,S0118,Andhra Pradesh,Kurnoolu,111298,0,0,0,0,0,0,0,3,0
+470,S0117,Andhra Pradesh,Nandyal,111975,0,0,0,0,0,0,0,3,0
+471,S0440,Bihar,Jamui,112482,0,0,0,0,0,0,0,3,0
+472,S051,Goa,North Goa,116015,0,0,0,0,0,0,0,3,0
+473,S0417,Bihar,Gopalganj,127180,0,0,0,0,0,0,0,3,0
+474,S0120,Andhra Pradesh,Hindupur,132427,0,0,0,0,0,0,0,3,0
+475,S0613,Gujarat,Junagadh,135494,0,0,0,0,0,0,0,3,0
+476,U071,Puducherry,PUDUCHERRY,136516,0,0,0,0,0,0,0,3,0
+477,S042,Bihar,Paschim Champaran,136568,0,0,0,0,0,0,0,3,0
+478,S0436,Bihar,Jahanabad,142591,0,0,0,0,0,0,0,3,0
+479,S0314,Assam,Jorhat,144393,0,0,0,0,0,0,0,3,0
+480,S036,Assam,Diphu,147603,0,0,0,0,0,0,0,3,0
+481,S046,Bihar,Madhubani,151945,0,0,0,0,0,0,0,3,0
+482,S0430,Bihar,Patna Sahib,153846,0,0,0,0,0,0,0,3,0
+483,S065,Gujarat,Sabarkantha,155682,0,0,0,0,0,0,0,3,0
+484,S0114,Andhra Pradesh,Narsaraopet,159729,0,0,0,0,0,0,0,3,0
+485,S0425,Bihar,Khagaria,161131,0,0,0,0,0,0,0,3,0
+486,S0429,Bihar,Nalanda,169114,0,0,0,0,0,0,0,3,0
+487,S048,Bihar,Supaul,169803,0,0,0,0,0,0,0,3,0
+488,S0421,Bihar,Hajipur,170105,0,0,0,0,0,0,0,3,0
+489,S0710,Haryana,FARIDABAD,172914,0,0,0,0,0,0,0,3,0
+490,S0413,Bihar,Madhepura,174534,0,0,0,0,0,0,0,3,0
+491,S0414,Bihar,Darbhanga,178156,0,0,0,0,0,0,0,3,0
+492,S0110,Andhra Pradesh,Eluru,181857,0,0,0,0,0,0,0,3,0
+493,S047,Bihar,Jhanjharpur,184169,0,0,0,0,0,0,0,3,0
+494,S0423,Bihar,Samastipur,187251,0,0,0,0,0,0,0,3,0
+495,S0119,Andhra Pradesh,Ananthapur,188555,0,0,0,0,0,0,0,3,0
+496,S0312,Assam,Lakhimpur,201257,0,0,0,0,0,0,0,3,0
+497,S0115,Andhra Pradesh,Bapatla (SC),208031,0,0,0,0,0,0,0,3,0
+498,S0626,Gujarat,Valsad,210704,0,0,0,0,0,0,0,3,0
+499,S039,Assam,Nagaon,212231,0,0,0,0,0,0,0,3,0
+500,S0125,Andhra Pradesh,Chittoor(SC),220479,0,0,0,0,0,0,0,3,0
+501,S033,Assam,Barpeta,222351,0,0,0,0,0,0,0,3,0
+502,S0111,Andhra Pradesh,Machilipatnam,223179,0,0,0,0,0,0,0,3,0
+503,S016,Andhra Pradesh,Kakinada,229491,0,0,0,0,0,0,0,3,0
+504,S0623,Gujarat,Bardoli,230253,0,0,0,0,0,0,0,3,0
+505,S075,Haryana,KARNAL,232577,0,0,0,0,0,0,0,3,0
+506,S0415,Bihar,Muzaffarpur,234927,0,0,0,0,0,0,0,3,0
+507,S0612,Gujarat,Jamnagar,238008,0,0,0,0,0,0,0,3,0
+508,S018,Andhra Pradesh,Rajahmundry,239139,0,0,0,0,0,0,0,3,0
+509,S0122,Andhra Pradesh,Nellore,245902,0,0,0,0,0,0,0,3,0
+510,S0310,Assam,Kaziranga,248947,0,0,0,0,0,0,0,3,0
+511,S013,Andhra Pradesh,Vizianagaram,249351,0,0,0,0,0,0,0,3,0
+512,S035,Assam,Guwahati,251090,0,0,0,0,0,0,0,3,0
+513,S081,Himachal Pradesh,KANGRA,251895,0,0,0,0,0,0,0,3,0
+514,S069,Gujarat,Surendranagar,261617,0,0,0,0,0,0,0,3,0
+515,S038,Assam,Silchar,264311,0,0,0,0,0,0,0,3,0
+516,S073,Haryana,SIRSA,268497,0,0,0,0,0,0,0,3,0
+517,S061,Gujarat,Kachchh,268782,0,0,0,0,0,0,0,3,0
+518,S019,Andhra Pradesh,Narsapuram,276802,0,0,0,0,0,0,0,3,0
+519,S0313,Assam,Dibrugarh,279321,0,0,0,0,0,0,0,3,0
+520,S0112,Andhra Pradesh,Vijayawada,282085,0,0,0,0,0,0,0,3,0
+521,S068,Gujarat,Ahmedabad West,286437,0,0,0,0,0,0,0,3,0
+522,S015,Andhra Pradesh,Anakapalle,296530,0,0,0,0,0,0,0,3,0
+523,S0614,Gujarat,Amreli,321068,0,0,0,0,0,0,0,3,0
+524,S012,Andhra Pradesh,Srikakulam,327901,0,0,0,0,0,0,0,3,0
+525,S064,Gujarat,Mahesana,328046,0,0,0,0,0,0,0,3,0
+526,S034,Assam,Darrang-Udalguri,329012,0,0,0,0,0,0,0,3,0
+527,S0619,Gujarat,Dahod,333677,0,0,0,0,0,0,0,3,0
+528,S017,Andhra Pradesh,Amalapuram (SC),342196,0,0,0,0,0,0,0,3,0
+529,S0113,Andhra Pradesh,Guntur,344695,0,0,0,0,0,0,0,3,0
+530,S077,Haryana,ROHTAK,345298,0,0,0,0,0,0,0,3,0
+531,S0617,Gujarat,Kheda,357758,0,0,0,0,0,0,0,3,0
+532,S0311,Assam,Sonitpur,361408,0,0,0,0,0,0,0,3,0
+533,S0611,Gujarat,Porbandar,383360,0,0,0,0,0,0,0,3,0
+534,S0621,Gujarat,Chhota Udaipur,398777,0,0,0,0,0,0,0,3,0
+535,S0615,Gujarat,Bhavnagar,455289,0,0,0,0,0,0,0,3,0
+536,S067,Gujarat,Ahmedabad East,461755,0,0,0,0,0,0,0,3,0
+537,S0610,Gujarat,Rajkot,484260,0,0,0,0,0,0,0,3,0
+538,S014,Andhra Pradesh,Visakhapatnam,504247,0,0,0,0,0,0,0,3,0
+539,S0618,Gujarat,Panchmahal,509342,0,0,0,0,0,0,0,3,0
+540,S0620,Gujarat,Vadodara,582126,0,0,0,0,0,0,0,3,0
+541,S066,Gujarat,Gandhinagar,744716,0,0,0,0,0,0,0,3,0
+542,S0625,Gujarat,Navsari,773551,0,0,0,0,0,0,0,3,0
+543,S032,Assam,Dhubri,1012476,0,0,0,0,0,0,0,3,0

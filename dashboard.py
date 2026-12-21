@@ -22,6 +22,15 @@ def records():
     states = read_report('states', 'state')
     if not contests.keys() <= seats.keys() or not conflicts.keys() <= seats.keys():
         raise ValueError('Report contains unknown seats')
+    desk = read_report('review_queue', 'seat_id')
+    reasons = {
+        "geography": "state conflict", "close_result": "narrow margin",
+        "method_change": "electronic lead reversed", "uncontested": "uncontested",
+        "nota_above_second": "NOTA above second", "runner_alias": "runner-up alias",
+        "repeated_name": "name used in more than one state",
+    }
+    if set(desk) != set(seats):
+        raise ValueError("Review queue coverage differs from seat register")
     rows = []
     for key, s in seats.items():
         state = s['state']
@@ -32,6 +41,10 @@ def records():
         r = dict(id=key, state=state, code=code, seat=s['constituency'], winner=s['winner'],
                  party=s['winner_party'], raw=conflict['raw_state'] if conflict else None,
                  margin=None, votes=int(s['votes']))
+        signals = [name for field, name in reasons.items() if desk[key][field] == "1"]
+        if len(signals) != int(desk[key]["checks_triggered"]):
+            raise ValueError(f"Incorrect review reason count for {key}")
+        r.update(priority=int(desk[key]["priority"]), signals=signals)
         if s['status'] == 'Uncontested':
             if key in contests or s['margin'] or s['runner_up']:
                 raise ValueError('Uncontested seat in rankings')
@@ -81,7 +94,7 @@ button{border:0;background:none;padding:0}
 input,select{height:44px;border:1px solid #bdc7c4;background:#fffefa;border-radius:6px;width:100%;padding:0 12px}
 input{cursor:text}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2467c5;outline-offset:2px}
-.filters{margin:24px 0 15px;display:grid;grid-template-columns:1fr 1.6fr auto;align-items:end}
+.filters{margin:24px 0 15px;display:grid;grid-template-columns:1fr 1.2fr 1fr auto;align-items:end}
 label{font-size:13px;font-weight:bold}
 label input,label select{margin-top:6px;font-size:15px;font-weight:400}
 #reset,#back{font-size:14px;font-weight:bold;color:var(--green);padding:11px}
@@ -133,8 +146,8 @@ aside{overflow:hidden}
 footer{margin:20px 0 30px;line-height:1.6;font-size:13px}
 footer p{margin-bottom:8px;font-size:13px}
 [hidden]{display:none!important}
-@media(max-width:980px){main{padding:0 22px}.panels{grid-template-columns:1fr 1.25fr}.kpis button{padding:12px}.math b{font-size:19px}.math small{font-size:12px}article{padding:18px}#list button{padding:10px 12px}.kpis span{font-size:13px}}
-@media(max-width:770px){.panels,.filters{grid-template-columns:1fr}.filters{grid-template-columns:1fr auto}.filters label:first-child{grid-column:1/-1}label{min-width:0}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}#list{max-height:240px}#back{display:inline-block;padding-left:0}header{flex-wrap:wrap;gap:6px}.head{padding:12px 15px}.kpis b{font-size:25px}.brand{font-size:11px}.brand svg{width:23px}main{padding:0 15px}h1{margin-top:20px}}
+@media(max-width:980px){.filters{grid-template-columns:1fr 1fr}main{padding:0 22px}.panels{grid-template-columns:1fr 1.25fr}.kpis button{padding:12px}.math b{font-size:19px}.math small{font-size:12px}article{padding:18px}#list button{padding:10px 12px}.kpis span{font-size:13px}}
+@media(max-width:770px){.panels,.filters{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters label:first-child{grid-column:auto}label{min-width:0}.kpis{grid-template-columns:repeat(2,1fr);gap:8px}#list{max-height:240px}#back{display:inline-block;padding-left:0}header{flex-wrap:wrap;gap:6px}.head{padding:12px 15px}.kpis b{font-size:25px}.brand{font-size:11px}.brand svg{width:23px}main{padding:0 15px}h1{margin-top:20px}}
 @media(max-width:420px){.name{font-size:13px}.math b{font-size:16px}.math small{font-size:11px}.kpis button{padding:10px}.kpis span{font-size:12px}h2{font-size:27px}article{padding:15px}.eyebrow{font-size:11px}#reset{padding:11px 0}}
 </style>
 </head>
@@ -149,6 +162,7 @@ India · General election 2024</div>
 <div class="filters">
 <label>State or union territory<select id="state"><option value="">All states and territories</option></select></label>
 <label>Find a constituency<input type="search" id="query" placeholder="Seat, ID, winner or party"></label>
+<label>Editorial queue<select id="priority"><option value="">All priorities</option><option value="1">P1 · Outcome review</option><option value="2">P2 · Label and identity</option><option value="3">P3 · Routine check</option></select></label>
 <button id="reset">Reset filters</button>
 </div>
 <div class="kpis" role="group" aria-label="Filter results by review">
@@ -188,6 +202,8 @@ India · General election 2024</div>
 </div>
 <p id="unopposed" hidden>This seat counts towards the total. It has no runner-up or winning margin and is excluded from contested-seat rankings.</p>
 <div class="audit"><h3>State label check</h3><p id="evidence"></p></div>
+<div class="audit"><h3 id="desk"></h3><p id="signals"></p>
+<p>Official verification is pending. This view shows internal checks on the repository snapshot.</p></div>
 <button id="back">↑ Back to seats</button>
 </article>
 </div>
@@ -214,6 +230,8 @@ function detail(r,button){
  button.setAttribute('aria-pressed','true');
  put('code',r.state+' · '+r.id);
  put('seat',r.seat);
+ put('desk','Review priority '+r.priority+' of 3');
+ put('signals',r.signals.length?'Review '+r.signals.join(', ')+'.':'Routine review. None of the seven screening rules fired.');
  put('flag',r.raw?'Label conflict':'Label agrees');
  get('flag').classList.toggle('ok',!r.raw);
  put('winner',r.winner);
@@ -245,7 +263,7 @@ function detail(r,button){
 }
 function refresh(){
  const q=get('query').value.toLowerCase().trim();
- const group=data.filter(r=>(!get('state').value||r.state===get('state').value)&&
+ const group=data.filter(r=>(!get('priority').value||r.priority===Number(get('priority').value))&&(!get('state').value||r.state===get('state').value)&&
   [r.id,r.seat,r.party,r.winner].some(v=>v.toLowerCase().includes(q)));
  tabs.forEach((button,i)=>{
    button.setAttribute('aria-pressed',i===mode);
@@ -278,7 +296,8 @@ function refresh(){
 tabs.forEach((b,i)=>b.onclick=()=>{mode=i;refresh()});
 get('query').oninput=refresh;
 get('state').onchange=refresh;
-get('reset').onclick=()=>{get('query').value='';get('state').value='';mode=0;refresh()};
+get('priority').onchange=refresh;
+get('reset').onclick=()=>{get('query').value='';get('state').value='';get('priority').value='';mode=0;refresh()};
 get('back').onclick=()=>get('register').scrollIntoView();
 refresh();
 </script>

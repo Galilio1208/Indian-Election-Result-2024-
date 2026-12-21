@@ -1,6 +1,7 @@
 """Reconcile the supplied five-file snapshot and regenerate the published tables."""
 import argparse
 import csv
+import hashlib
 import re
 import sqlite3
 import sys
@@ -22,6 +23,13 @@ FILES = {
                                  "Total Votes,% of Votes,Constituency ID"),
 }
 EXPORTS = {
+    "review_queue": "SELECT * FROM desk ORDER BY queue_position",
+    "review_workload": """SELECT priority, COUNT(*) AS seats, SUM(checks_triggered) AS triggers,
+                               SUM(geography) AS label_conflicts, SUM(close_result) AS narrow_margins,
+                               SUM(method_change) AS evm_reversals, SUM(uncontested) AS uncontested,
+                               SUM(nota_above_second) AS nota_above_second, SUM(runner_alias) AS aliases,
+                               SUM(repeated_name) AS repeated_names
+                        FROM desk GROUP BY priority ORDER BY priority""",
     "seats": """SELECT seat_id, state, constituency, status, winner, party_id, winner_party,
                        winning_votes, runner_up, runner_votes, margin, entries, votes
                 FROM seats ORDER BY state, constituency""",
@@ -37,7 +45,25 @@ EXPORTS = {
 }
 
 
+def verify_snapshot(folder=ROOT):
+    """Compare source files with the frozen repository revision, accepting CRLF checkouts."""
+    with (ROOT / "source_register.csv").open(encoding="utf-8", newline="") as f:
+        originals = list(csv.DictReader(f))
+    if [r["file"] for r in originals] != [table + ".csv" for table in FILES]:
+        raise ValueError("Different source file inventory")
+    for row in originals:
+        content = (folder / row["file"]).read_bytes().replace(b"\r\n", b"\n")
+        if (hashlib.sha256(content).hexdigest() != row["sha256_lf"]
+                or int(row["rows"]) != FILES[Path(row["file"]).stem][0]):
+            raise ValueError(f"Unexpected snapshot for {row['file']}")
+    references = {r["repository_reference"] for r in originals}
+    if len(references) != 1:
+        raise ValueError("Mixed source revisions")
+    return references.pop()
+
+
 def load(db, folder=ROOT):
+    verify_snapshot(folder)
     db.row_factory = sqlite3.Row
     db.executescript((ROOT / "schema.sql").read_text(encoding="utf-8"))
     for table, (count, headers) in FILES.items():
@@ -72,6 +98,10 @@ def normal(text):
 def validate(db):
     db.executescript((ROOT / "Indian_election_result.sql").read_text(encoding="utf-8"))
     problem = db.execute("SELECT * FROM failures LIMIT 1").fetchone()
+    if problem:
+        raise ValueError(f"{problem['issue']} at {problem['record']}")
+    db.executescript((ROOT / "publication.sql").read_text(encoding="utf-8"))
+    problem = db.execute("SELECT * FROM publication_failures LIMIT 1").fetchone()
     if problem:
         raise ValueError(f"{problem['issue']} at {problem['record']}")
     rows = db.execute("SELECT * FROM seats").fetchall()
